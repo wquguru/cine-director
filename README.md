@@ -1,0 +1,118 @@
+<h1 align="center">john-ai-video</h1>
+
+<p align="center">输入一句话创意，直接生成电影级、物理连贯的 AI 视频导演提示词与三格角色卡（提炼自 John @johnAGI168 实战体系，默认适配 MAGI-2）</p>
+
+<p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a></p>
+
+<p align="center">
+  <a href="#快速开始"><img src="https://img.shields.io/badge/Quick_Start-5_秒上手-E8552B?style=for-the-badge" alt="Quick Start" height="36"></a>
+  <a href="prompts/README.md"><img src="https://img.shields.io/badge/Prompts-22_套原始归档-15171C?style=for-the-badge" alt="Prompts Archive" height="36"></a>
+  <a href="https://x.com/wquguru"><img src="https://img.shields.io/badge/Follow-@wquguru-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow @wquguru on X" height="36"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Default_Model-MAGI--2-blue?style=flat-square" alt="MAGI-2">
+  <img src="https://img.shields.io/badge/Compatible-MiniMax--h3%20%7C%20Seedance_2.5-lightgrey?style=flat-square" alt="Compatible Models">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License">
+</p>
+
+<p align="center">⭐ 如果这套提示词引擎和 Skill 帮到了你的 AI 视频创作，欢迎点个 Star 让更多人找到它</p>
+
+## 快速开始
+
+把仓库克隆到本地后，直接在你的 AI Coding Agent（Claude Code / Codex / Antigravity）里加载 `skills/john-ai-video/`，对它说一句你的画面想法即可：
+
+```text
+用 john-ai-video 帮我写一条 15 秒竖屏提示词：下雨夜的便利店门口，男生把热美式递给躲雨的女生，眼神戏拉满。
+```
+
+<details><summary>仓库目录与手动使用方式</summary>
+
+```text
+john-ai-video/
+├── AGENTS.md                        # 仓库协作规范与硬性导演纪律
+├── prompts/                         # John @johnAGI168 原始提示词归档（22 份 + 笔记）
+│   ├── image/                       # 三格角色卡与 35mm 电影剧照
+│   ├── video-director/              # 连续调度 / 一镜到底 / MAGI-2 导演提示词
+│   ├── video-storyboard/            # 多镜头分镜 / 正反打 / 综艺 / Schema
+│   ├── video-replication/           # @source+@subject 参考视频复刻与状态机
+│   └── workflow-notes/              # 浏览器自动化复刻与模型分级笔记
+└── skills/john-ai-video/            # 可复用提示词生成 Skill
+    ├── SKILL.md                     # 5 步路由与自检工作流
+    ├── references/                  # 方法论、五大骨架模板、负面与防泄露词库
+    └── assets/                      # 上游三格角色卡模板
+```
+
+</details>
+
+你会得到：
+
+- **上游角色资产提示词**：自带 18% 中灰无影三格角色卡模板（正面无头人台 + 背面全身 + 齐胸特写），从源头防跨镜头换脸。
+- **可直接投喂的完整导演提示词**：自动补全时长、画幅、焦段、60:30:10 色彩、实际光源、空间轴线、物理因果与亚秒级口型时间戳。
+- **对应题材的负面与防泄露词库**：直接剥离角色卡灰底平光，封堵风衣/包包等原图道具泄露、多指穿模和静止发呆开场。
+
+## 它能做什么
+
+| 场景 | 例子 | 得到什么 |
+|---|---|---|
+| 连续一镜到底 / 微表情剧情 | 深夜咖啡馆推登机牌对峙、夜间步道边走边聊 | `MAGI-2 DIRECTOR PROMPT`，含斯坦尼动机引擎与逐字口型同步 |
+| 多镜头反转 / 综艺喜剧 | 大峡谷求婚公羊顶飞、水上人形墙落水 | 5–10 镜分镜脚本，锁死左右轴线、物理接触因果与流体细节 |
+| 参考视频复刻 / 人物替换 | 把户外手势舞或双人舞白模换成自己的角色卡 | `@source` + `@subject` 复刻模板，自动注入环境重打光与接触阴影 |
+| 手机自拍 / 微缩创意大片 | 前置单手自拍 POV、珍珠盲盒微缩真人开箱变装 | 反稳定器真实手持晃动参数，或跨镜头服装切换状态机 |
+| 纯文生视频工业级管线 | 30 秒风暴灯塔断电重启全流程 | `# global_caption` + `# reference_bank` + `# shot_timeline` 结构化 Schema |
+
+## 精选原始归档案例
+
+| 案例 | 类型 / 规格 | 核心技法 | 原文 |
+|---|---|---|---|
+| 深夜咖啡馆登机牌对峙 | 剧情对白 · 20s 16:9 | 2800K 实际光源、斯坦尼表演引擎、逐字中文口型 | [查看](prompts/video-director/04-midnight-cafe-boarding-pass.md) |
+| 微缩真人娃娃盲盒变装 | 创意广告 · 20s 9:16 | 巨手 vs 微缩真人比例、4 次 Match Cut、睡衣→礼服干净切换 | [查看](prompts/video-director/01-miniature-doll-unboxing.md) |
+| 大峡谷求婚公羊反转 | 冒险喜剧 · 24s 9:16 | 多角色+纯文本动物、先命中后失衡、伞面英文拼写锁死 | [查看](prompts/video-storyboard/03-canyon-proposal-ram.md) |
+| 户外手势舞人物替换 | 视频复刻 · 11s 9:16 | 剥离三视图灰底平光、午后暖阳重打光、去抠图白边 | [查看](prompts/video-replication/01-outdoor-gesture-dance.md) |
+
+全部 22 份原始提示词与工作流笔记见 [prompts/README.md](prompts/README.md)。
+
+## 原理
+
+`john-ai-video` 把零散的提示词写法工程化为一套 5 步闭环：
+
+1. **需求解构**：从自然语言提取时长、画幅、角色、实际光源、音频/口型需求，缺省项按题材自动补全。
+2. **五选一架构路由**：自动匹配「连续调度 `DIRECTOR PROMPT`」「多镜头 `MAGI-2` 分镜」「`@source+@subject` 复刻状态机」「结构化 Schema」或「分屏角色展示」。
+3. **空间与物理锁定**：`@图片N` 只在开头声明一次，正文纯中文名指代；写死左右轴线、开场 0.0s 已在运动、先触发后反应、道具持握状态机闭环。
+4. **重打光与去 CG 化**：显式忽略角色卡 18% 灰底与棚拍平光，按目标场景光源生成皮肤次表面散射、35mm 颗粒与接触阴影。
+5. **负面词库匹配与自检**：按题材挂载防漂移、防道具泄露、防越轴、防口型错位词库后输出。
+
+## 常见问题
+
+<details>
+<summary>和直接让大模型自由写视频提示词有什么区别？</summary>
+
+直接让模型自由发挥胜在速度快、写法灵活；这套 Skill 专门解决 AI 视频生成里最容易翻车的连续性问题：比如参考图三视图的灰底和边框被带进正片、双人正反打越轴、原图里的风衣/包包泄露进新场景、人物第 0 秒静止发呆、台词还没说完就张嘴或听话者跟着动嘴。
+
+</details>
+
+<details>
+<summary>默认用哪个视频模型？成本怎么控制？</summary>
+
+Skill 默认输出 **MAGI-2** 规格的提示词作为日常主力（性价比高，能吃透 `PERFORMANCE ENGINE` 和精细微表情）。如果是简单的参考视频人物替换，可以用 **MiniMax-h3（海螺）** 跑量；遇到密集多镜头硬切、复杂流体/碰撞物理或高频多语种口型时，再把头部标签切到 **Seedance 2.5** 兜底。
+
+</details>
+
+## 路线图
+
+- [ ] 补充各架构生成成片的对比 demo 动图（`docs/demo.gif`）
+- [ ] 增加自动化提示词自检脚本（校验时间轴连续性、`@图片N` 泄露与口型格式）
+- [ ] 持续归档新题材原始提示词与实战复盘
+
+## 社区
+
+- 问题反馈、新题材需求：[GitHub Issues](../../issues)
+- 后续更新与实战案例：X [@wquguru](https://x.com/wquguru)
+
+## 致谢
+
+- 原始提示词体系与导演方法论来源：**John（`@johnAGI168`）**
+
+## License
+
+[MIT](LICENSE)

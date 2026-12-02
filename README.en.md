@@ -1,0 +1,116 @@
+<h1 align="center">john-ai-video</h1>
+
+<p align="center">Turn a one-line creative idea into production-ready, physically coherent AI video director prompts and 3-panel character sheets (distilled from John @johnAGI168's methodology, defaulting to MAGI-2)</p>
+
+<p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a></p>
+
+<p align="center">
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_Start-5s_Setup-E8552B?style=for-the-badge" alt="Quick Start" height="36"></a>
+  <a href="prompts/README.md"><img src="https://img.shields.io/badge/Prompts-22_Archived-15171C?style=for-the-badge" alt="Prompts Archive" height="36"></a>
+  <a href="https://x.com/wquguru"><img src="https://img.shields.io/badge/Follow-@wquguru-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow @wquguru on X" height="36"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Default_Model-MAGI--2-blue?style=flat-square" alt="MAGI-2">
+  <img src="https://img.shields.io/badge/Compatible-MiniMax--h3%20%7C%20Seedance_2.5-lightgrey?style=flat-square" alt="Compatible Models">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License">
+</p>
+
+<p align="center">⭐ If this prompt engine and Skill helps your AI video workflow, drop a Star so more creators can find it</p>
+
+## Quick Start
+
+Clone this repo and load `skills/john-ai-video/` into your AI coding agent (Claude Code / Codex / Antigravity), then describe the scene you want:
+
+```text
+Use john-ai-video to write a 15s vertical prompt: outside a convenience store on a rainy night, a guy hands an iced-turned-hot Americano to a girl sheltering from the rain, subtle tension.
+```
+
+<details><summary>Repository layout</summary>
+
+```text
+john-ai-video/
+├── AGENTS.md                        # Repo rules & hard directorial constraints
+├── prompts/                         # 22 archived original prompts + workflow notes
+│   ├── image/                       # 3-panel character sheets & 35mm film stills
+│   ├── video-director/              # Continuous blocking / long-take / MAGI-2 prompts
+│   ├── video-storyboard/            # Multi-shot / shot-reverse-shot / variety / schema
+│   ├── video-replication/           # @source+@subject video replication & state machines
+│   └── workflow-notes/              # Browser automation & model tiering notes
+└── skills/john-ai-video/            # Reusable prompt generation Skill
+    ├── SKILL.md                     # 5-step routing & self-check workflow
+    ├── references/                  # Methodology, 5 templates, negative & anti-leakage banks
+    └── assets/                      # Upstream 3-panel character sheet template
+```
+
+</details>
+
+What you get:
+
+- **Upstream character sheet prompts**: A standardized 18% middle-gray 3-panel character sheet (headless front mannequin + full back + chest-up close-up) to prevent cross-shot face drift.
+- **Ready-to-run director prompts**: Complete with duration, aspect ratio, focal lengths, 60:30:10 color ratios, motivated practical lighting, locked spatial axes, physical causality, and sub-second lip-sync timestamps.
+- **Tailored negative & anti-leakage constraints**: Strips gray studio backgrounds from character cards and blocks stray props (coats, bags), extra fingers, and static staring openings.
+
+## What It Covers
+
+| Use Case | Example | Output |
+|---|---|---|
+| Continuous long-take / micro-acting | Late-night café confrontation over a boarding pass | `MAGI-2 DIRECTOR PROMPT` with Stanislavski performance engine & syllable lip-sync |
+| Multi-shot comedy / variety show | Canyon proposal interrupted by a bighorn ram | 5–10 shot storyboard with locked left-right axis & contact-first physics |
+| Video replication / character swap | Swapping a dancer in a reference clip with your character | `@source` + `@subject` prompt with scene relighting & contact shadows |
+| Handheld POV / miniature ads | One-handed smartphone selfie POV, pearl-box doll outfit swap | Anti-stabilizer breathing & optical parallax, or clean prop/costume state machines |
+| Pure T2V structured pipeline | 30s storm lighthouse blackout & restart | `# global_caption` + `# reference_bank` + `# shot_timeline` schema |
+
+## Selected Archived Prompts
+
+| Title | Type / Spec | Key Technique | Link |
+|---|---|---|---|
+| Midnight Café Boarding Pass | Drama · 20s 16:9 | 2800K practical lighting, performance engine, exact Mandarin lip-sync | [View](prompts/video-director/04-midnight-cafe-boarding-pass.md) |
+| Miniature Doll Unboxing | Creative Ad · 20s 9:16 | Giant hand scale contrast, 4 match cuts, silk-to-sequin swap | [View](prompts/video-director/01-miniature-doll-unboxing.md) |
+| Canyon Proposal & Ram | Adventure Comedy · 24s 9:16 | Multi-character + text animal, contact-before-fall physics, exact prop text | [View](prompts/video-storyboard/03-canyon-proposal-ram.md) |
+| Outdoor Gesture Dance Swap | Replication · 11s 9:16 | Stripping 3-panel gray studio light, afternoon sun relighting | [View](prompts/video-replication/01-outdoor-gesture-dance.md) |
+
+See [prompts/README.md](prompts/README.md) for all 22 archived prompts and workflow notes.
+
+## How It Works
+
+1. **Requirement Extraction**: Parses duration, aspect ratio, characters, practical lighting, and audio/lip-sync needs from plain language, filling missing specs with genre defaults.
+2. **5-Template Routing**: Picks between Continuous `DIRECTOR PROMPT`, Multi-shot `MAGI-2` Storyboard, `@source+@subject` Replication, Structured Schema, or Split-Screen Card.
+3. **Axis & Physics Locking**: Declares `@图片N` once in the header and uses Chinese character names throughout; locks left-right blocking, in-motion `0.0s` openings, cause-before-effect physics, and closed prop state machines.
+4. **Relighting & Anti-CG**: Explicitly ignores 18% gray studio backgrounds from character cards and applies scene-motivated lighting, skin subsurface scattering, 35mm grain, and contact shadows.
+5. **Constraint Matching & Audit**: Attaches matching anti-drift, anti-leakage, and lip-sync negative prompts before output.
+
+## FAQ
+
+<details>
+<summary>How is this different from just asking an LLM to write a video prompt?</summary>
+
+Freeform prompting is fast and flexible. This Skill targets the exact failure modes that break AI video continuity: 3-panel gray studio borders leaking into the scene, reverse-shot axis flips, unwanted coats/bags carried over from reference images, static staring at frame 0, and listeners mouthing along with the speaker.
+
+</details>
+
+<details>
+<summary>Which video model should I use by default?</summary>
+
+Prompts default to **MAGI-2** for everyday narrative and long-take work due to its cost-performance balance. For lightweight reference-video character swaps, **MiniMax-h3** is fast and economical. Reserve **Seedance 2.5** for high-difficulty scenes with dense hard cuts, complex fluid/collision physics, or rapid multi-language dialogue.
+
+</details>
+
+## Roadmap
+
+- [ ] Add side-by-side demo GIFs (`docs/demo.gif`) for each prompt architecture
+- [ ] Add a lightweight linter script to validate timeline continuity and `@` tag leaks
+- [ ] Continue archiving new prompt patterns and production breakdowns
+
+## Community
+
+- Issues & feature requests: [GitHub Issues](../../issues)
+- Updates & breakdowns: X [@wquguru](https://x.com/wquguru)
+
+## Acknowledgements
+
+- Original prompt system & directorial methodology by **John (`@johnAGI168`)**
+
+## License
+
+[MIT](LICENSE)
