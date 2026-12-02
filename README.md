@@ -5,7 +5,7 @@
 <p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="#快速开始"><img src="https://img.shields.io/badge/Quick_Start-5_秒上手-E8552B?style=for-the-badge" alt="Quick Start" height="36"></a>
+  <a href="#快速开始"><img src="https://img.shields.io/badge/Quick_Start-一条命令安装-E8552B?style=for-the-badge" alt="Quick Start" height="36"></a>
   <a href="prompts/README.md"><img src="https://img.shields.io/badge/Prompts-22_套原始归档-15171C?style=for-the-badge" alt="Prompts Archive" height="36"></a>
   <a href="https://x.com/wquguru"><img src="https://img.shields.io/badge/Follow-@wquguru-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow @wquguru on X" height="36"></a>
 </p>
@@ -20,7 +20,14 @@
 
 ## 快速开始
 
-把仓库克隆到本地后，直接在你的 AI Coding Agent（Claude Code / Codex / Antigravity）里加载 `skills/john-ai-video/`，对它说一句你的画面想法即可：
+把 Skill 装进 Claude Code（软链接，仓库更新后自动生效）：
+
+```bash
+git clone git@github.com:wquguru/john-ai-video.git
+ln -s "$PWD/john-ai-video/skills/john-ai-video" ~/.claude/skills/john-ai-video
+```
+
+Codex / Antigravity 等其他 Agent：在本仓库目录里打开即可，Agent 会读取 [`AGENTS.md`](AGENTS.md) 并按 [`SKILL.md`](skills/john-ai-video/SKILL.md) 生成。然后说一句你的画面想法：
 
 ```text
 用 john-ai-video 帮我写一条 15 秒竖屏提示词：下雨夜的便利店门口，男生把热美式递给躲雨的女生，眼神戏拉满。
@@ -50,6 +57,30 @@ john-ai-video/
 - **上游角色资产提示词**：自带 18% 中灰无影三格角色卡模板（正面无头人台 + 背面全身 + 齐胸特写），从源头防跨镜头换脸。
 - **可直接投喂的完整导演提示词**：自动补全时长、画幅、焦段、60:30:10 色彩、实际光源、空间轴线、物理因果与亚秒级口型时间戳。
 - **对应题材的负面与防泄露词库**：直接剥离角色卡灰底平光，封堵风衣/包包等原图道具泄露、多指穿模和静止发呆开场。
+
+<details><summary>输出长什么样（节选自归档原文「深夜咖啡馆登机牌对峙」）</summary>
+
+```text
+MAGI-2 DIRECTOR PROMPT
+Duration: 20秒
+Aspect ratio: 16:9
+...
+Blocking:
+程远坐画左面朝画右，林夏坐画右面朝画左，两人隔着宽约 0.9 米的木桌正对而坐，互不遮挡。
+Lighting:
+室内主灯关闭，仅靠桌面正上方一盏低垂暖钨丝吊灯（2800K）照亮桌面与两人半侧脸……
+...
+PERFORMANCE ENGINE
+程远｜目的：把登机牌推回给林夏劝她别走 障碍：说出口就等于承认自己输了 ……
+情绪曲线：控制 → 加压 → 裂缝 → 暴露 → 残留
+
+0.0–7.0秒｜推牌试探
+镜头开场即在运动中，程远右手食指和中指压在桌面登机牌边缘，把登机牌顺着木纹慢慢往林夏那边推过 10 厘米后手指停住……
+```
+
+完整原文：[prompts/video-director/04-midnight-cafe-boarding-pass.md](prompts/video-director/04-midnight-cafe-boarding-pass.md)
+
+</details>
 
 ## 它能做什么
 
@@ -111,8 +142,9 @@ Skill 默认输出 **MAGI-2** 规格的提示词作为日常主力（性价比�
 
 ## 致谢
 
-- 原始提示词体系与导演方法论来源：**John（`@johnAGI168`）**
+- 原始提示词体系与导演方法论来源：**John**（X [@johnAGI168](https://x.com/johnAGI168)）
 
 ## License
 
-[MIT](LICENSE)
+- `skills/`、README 与仓库脚手架：[MIT](LICENSE)
+- `prompts/` 下的原始提示词版权归原作者 John（[@johnAGI168](https://x.com/johnAGI168)）所有，仅作学习与方法论研究归档，不在 MIT 授权范围内；转载或商用请联系原作者。

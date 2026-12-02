@@ -5,7 +5,7 @@
 <p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_Start-5s_Setup-E8552B?style=for-the-badge" alt="Quick Start" height="36"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_Start-One--line_Install-E8552B?style=for-the-badge" alt="Quick Start" height="36"></a>
   <a href="prompts/README.md"><img src="https://img.shields.io/badge/Prompts-22_Archived-15171C?style=for-the-badge" alt="Prompts Archive" height="36"></a>
   <a href="https://x.com/wquguru"><img src="https://img.shields.io/badge/Follow-@wquguru-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow @wquguru on X" height="36"></a>
 </p>
@@ -20,7 +20,14 @@
 
 ## Quick Start
 
-Clone this repo and load `skills/john-ai-video/` into your AI coding agent (Claude Code / Codex / Antigravity), then describe the scene you want:
+Install the Skill into Claude Code (symlinked, so `git pull` keeps it current):
+
+```bash
+git clone git@github.com:wquguru/john-ai-video.git
+ln -s "$PWD/john-ai-video/skills/john-ai-video" ~/.claude/skills/john-ai-video
+```
+
+Codex / Antigravity and other agents: open the repo directory; the agent picks up [`AGENTS.md`](AGENTS.md) and follows [`SKILL.md`](skills/john-ai-video/SKILL.md). Then describe the scene you want:
 
 ```text
 Use john-ai-video to write a 15s vertical prompt: outside a convenience store on a rainy night, a guy hands an iced-turned-hot Americano to a girl sheltering from the rain, subtle tension.
@@ -50,6 +57,27 @@ What you get:
 - **Upstream character sheet prompts**: A standardized 18% middle-gray 3-panel character sheet (headless front mannequin + full back + chest-up close-up) to prevent cross-shot face drift.
 - **Ready-to-run director prompts**: Complete with duration, aspect ratio, focal lengths, 60:30:10 color ratios, motivated practical lighting, locked spatial axes, physical causality, and sub-second lip-sync timestamps.
 - **Tailored negative & anti-leakage constraints**: Strips gray studio backgrounds from character cards and blocks stray props (coats, bags), extra fingers, and static staring openings.
+
+<details><summary>What the output looks like (excerpt from the archived "Midnight Café Boarding Pass" prompt)</summary>
+
+```text
+MAGI-2 DIRECTOR PROMPT
+Duration: 20秒
+Aspect ratio: 16:9
+...
+Blocking:
+程远坐画左面朝画右，林夏坐画右面朝画左，两人隔着宽约 0.9 米的木桌正对而坐，互不遮挡。
+Lighting:
+室内主灯关闭，仅靠桌面正上方一盏低垂暖钨丝吊灯（2800K）照亮桌面与两人半侧脸……
+...
+PERFORMANCE ENGINE
+程远｜目的：把登机牌推回给林夏劝她别走 障碍：说出口就等于承认自己输了 ……
+情绪曲线：控制 → 加压 → 裂缝 → 暴露 → 残留
+```
+
+Prompts are written in Chinese with English film-term anchors, which is what the target models respond to best. Full text: [prompts/video-director/04-midnight-cafe-boarding-pass.md](prompts/video-director/04-midnight-cafe-boarding-pass.md)
+
+</details>
 
 ## What It Covers
 
@@ -109,8 +137,9 @@ Prompts default to **MAGI-2** for everyday narrative and long-take work due to i
 
 ## Acknowledgements
 
-- Original prompt system & directorial methodology by **John (`@johnAGI168`)**
+- Original prompt system & directorial methodology by **John** (X [@johnAGI168](https://x.com/johnAGI168))
 
 ## License
 
-[MIT](LICENSE)
+- `skills/`, READMEs and repo scaffolding: [MIT](LICENSE)
+- The original prompts under `prompts/` remain the work of John ([@johnAGI168](https://x.com/johnAGI168)). They are archived for study and are not covered by the MIT license; contact the author for reuse or commercial use.
