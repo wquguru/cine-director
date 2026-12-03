@@ -18,6 +18,10 @@
 
 <p align="center">⭐ 如果这套提示词引擎和 Skill 帮到了你的 AI 视频创作，欢迎点个 Star 让更多人找到它</p>
 
+## 为什么有用
+
+AI 视频翻车多半出在连续性：角色卡灰底和分栏边框进了正片、双人正反打越轴、风衣和包凭空出现或消失、第 0 秒人物静止发呆。这个仓库把 John（[@johnAGI168](https://x.com/johnAGI168)）的导演纪律收成一套可路由的 Skill，让 Agent 按同一套约束写出可直接投喂的提示词，而不是每次自由发挥一段摘要。
+
 ## 快速开始
 
 把 Skill 装进 Claude Code（软链接，仓库更新后自动生效）：
@@ -137,8 +141,9 @@ Skill 默认输出 **MAGI-2** 规格的提示词作为日常主力（性价比�
 
 ## 社区
 
-- 问题反馈、新题材需求：[GitHub Issues](../../issues)
-- 后续更新与实战案例：X [@wquguru](https://x.com/wquguru)
+- 维护者：[@wquguru](https://github.com/wquguru)
+- 问题、想法、新题材：[GitHub Issues](https://github.com/wquguru/john-ai-video/issues)
+- 更新和后续案例：X [@wquguru](https://x.com/wquguru)
 
 ## 致谢
 

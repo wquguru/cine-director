@@ -18,6 +18,10 @@
 
 <p align="center">⭐ If this prompt engine and Skill helps your AI video workflow, drop a Star so more creators can find it</p>
 
+## Why it exists
+
+AI video breaks on continuity: a character-sheet gray backdrop and panel borders leak into the shot, reverse angles cross the axis, coats and bags appear or vanish, and the person stares blankly at second 0. This repo turns John's ([@johnAGI168](https://x.com/johnAGI168)) directing rules into a routed Skill, so an agent writes a prompt you can paste into the model under the same constraints.
+
 ## Quick Start
 
 Install the Skill into Claude Code (symlinked, so `git pull` keeps it current):
@@ -132,8 +136,9 @@ Prompts default to **MAGI-2** for everyday narrative and long-take work due to i
 
 ## Community
 
-- Issues & feature requests: [GitHub Issues](../../issues)
-- Updates & breakdowns: X [@wquguru](https://x.com/wquguru)
+- Maintainer: [@wquguru](https://github.com/wquguru)
+- Questions and new genres: [GitHub Issues](https://github.com/wquguru/john-ai-video/issues)
+- Updates: X [@wquguru](https://x.com/wquguru)
 
 ## Acknowledgements
 
