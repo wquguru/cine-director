@@ -29,19 +29,10 @@
 
 下面所有图和视频都由本仓库 Skill 生成的提示词直出：静帧用 `nano-banana-2` / `gpt-image-2.6`，视频用 `MAGI-2` 参考生视频（2026-12-02 至 12-03）。
 
-<table>
-<tr>
-<td width="50%" valign="top"><img src="docs/gifs/corn-twist.gif"><br><b>擦边反转啃玉米</b> · 15s 9:16<br>氛围感开场，11.4 秒抄起玉米怼脸啃，一秒破功<br><a href="docs/cases/corn-twist.md">提示词</a></td>
-<td width="50%" valign="top"><img src="docs/gifs/dessert-shop.gif"><br><b>甜品店卡点转场</b> · 16s 9:16<br>街边甜品店门口，双马尾卡点比心<br><a href="docs/cases/dessert-shop.md">提示词</a></td>
-</tr>
-</table>
-
-<table>
-<tr>
-<td width="50%" valign="top"><img src="docs/gifs/rainy-night-towel.gif"><br><b>雨夜擦发</b> · 18s 16:9<br>双人戏，左右轴线锁死，毛巾持握状态全程不断线<br><a href="docs/cases/rainy-night-towel.md">提示词</a></td>
-<td width="50%" valign="top"><img src="docs/gifs/yellowstone-sunset.gif"><br><b>黄石山顶夕阳</b> · 18s 16:9<br>同一对角色换景，逆光与风吹发丝自然连贯<br><a href="docs/cases/yellowstone-sunset.md">提示词</a></td>
-</tr>
-</table>
+<p align="center">
+  <img src="docs/gifs/yellowstone-sunset.gif" width="792" alt="黄石山顶夕阳双人成片：逆光与风吹发丝自然连贯"><br>
+  <b>黄石山顶夕阳</b> · 18s 16:9 · 逆光与风吹发丝自然连贯 · <a href="docs/cases/yellowstone-sunset.md">查看完整提示词</a>
+</p>
 
 每个案例都公开了从定妆照、三格角色卡到视频提示词的全文，索引见 [docs/cases](docs/cases/README.md)。
 

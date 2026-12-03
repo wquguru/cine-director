@@ -29,19 +29,10 @@
 
 Every image and clip below came straight from prompts this Skill wrote: stills on `nano-banana-2` / `gpt-image-2.6`, video on `MAGI-2` reference-to-video (Dec 2–3, 2026).
 
-<table>
-<tr>
-<td width="50%" valign="top"><img src="docs/gifs/corn-twist.gif"><br><b>Sultry, then corn</b> · 15s 9:16<br>A slow, sexy open, then at 11.4s she grabs an ear of corn and chomps it into the lens<br><a href="docs/cases/corn-twist.md">Prompts</a></td>
-<td width="50%" valign="top"><img src="docs/gifs/dessert-shop.gif"><br><b>Dessert shop beat-sync</b> · 16s 9:16<br>Twin tails, heart hands, cuts on the beat<br><a href="docs/cases/dessert-shop.md">Prompts</a></td>
-</tr>
-</table>
-
-<table>
-<tr>
-<td width="50%" valign="top"><img src="docs/gifs/rainy-night-towel.gif"><br><b>Drying his hair, rainy night</b> · 18s 16:9<br>Two-hander with the screen axis locked; the towel stays in hand the whole shot<br><a href="docs/cases/rainy-night-towel.md">Prompts</a></td>
-<td width="50%" valign="top"><img src="docs/gifs/yellowstone-sunset.gif"><br><b>Yellowstone at sunset</b> · 18s 16:9<br>Same couple, new location, backlight and wind in the hair<br><a href="docs/cases/yellowstone-sunset.md">Prompts</a></td>
-</tr>
-</table>
+<p align="center">
+  <img src="docs/gifs/yellowstone-sunset.gif" width="792" alt="Yellowstone at sunset two-hander: golden-hour backlight and wind in the hair"><br>
+  <b>Yellowstone at sunset</b> · 18s 16:9 · Backlight and wind in the hair · <a href="docs/cases/yellowstone-sunset.md">View full prompts</a>
+</p>
 
 Each case lists every prompt verbatim, from still to character sheet to video. Index: [docs/cases](docs/cases/README.md).
 
