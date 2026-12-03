@@ -17,7 +17,7 @@
 └── skills/
     └── cine-director/               # 可复用提示词生成 Skill（name: cine-director）
         ├── SKILL.md                 # 核心生成工作流与路由决策
-        ├── references/              # 方法论拆解、五大骨架模板、约束与负面词库
+        ├── references/              # 方法论拆解、11 套骨架模板（A–K）、12 组负面词库与返修诊断
         └── assets/                  # 上游三格角色卡等标准模板
 ```
 
