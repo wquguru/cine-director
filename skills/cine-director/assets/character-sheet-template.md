@@ -19,7 +19,7 @@
 
 三格统一背景：平坦均匀的 18% 中灰无缝背景，单一色值，无渐变无衰减 (flat 18% gray seamless)。无方向无阴影的正面照明，四周补光均匀一致，无主光侧、无阴影侧、无轮廓光、无边缘光 (shadowless frontal illumination)，背景无任何投影，脚下无接触阴影 (zero cast shadow)，三格光照完全一致。
 
-真实照片级质感 (photorealistic)。右格面部为二十岁出头的成年女性，水光匀净，额与眼周平滑，无法令纹、无眼角细纹、无抬头纹、无面颊凹陷、无下颌松弛、无熟龄妆、无脸部粗颗粒。毛孔与轻微胶片颗粒只留在衣料和 18% 灰底上。发丝根根分明，织物纹理清晰 (fabric weave)。真实人类，真实相机拍摄，绝非塑料感、绝非渲染、绝非 CGI、无 AI 磨皮、无过度平滑。
+真实照片级质感 (photorealistic)。右格面部为二十岁出头的成年人，水光匀净，额与眼周平滑，无法令纹、无眼角细纹、无抬头纹、无面颊凹陷、无下颌松弛、无熟龄妆、无脸部粗颗粒。毛孔与轻微胶片颗粒只留在衣料和 18% 灰底上。发丝根根分明，织物纹理清晰 (fabric weave)。真实人类，真实相机拍摄，绝非塑料感、绝非渲染、绝非 CGI、无 AI 磨皮、无过度平滑。男女主角都用这一句。
 ```
 
 用户写了具体岁数或年长人设时，把最后一句换成：
@@ -32,22 +32,26 @@
 
 ---
 
-## 模板 2：35mm 电影感单人剧照（英文版，用于直接起手定调）
+## 模板 2：35mm / M1 电影感单人剧照（英文版，用于直接起手定调）
 
-> 结构公式：`[器材与景别] + [身份与微标记] + [服装与材质细节] + [场景与双动机光源] + [镜头参数与去CG胶片质感]`
+> 结构公式：`[器材/M1寄存器与景别] + [身份与微标记] + [服装结构/五金与材质细节] + [场景与双动机光源] + [镜头参数与去蜡像胶片质感]`
+> - **M1 双寄存器切换**：纪实抓拍/对镜自拍用 `wide-latitude natural photographic look` + `M1 candid narrative register`；奢华暖光/强氛围叙事用 `wide-latitude digital cinema look` + `M1 cinematic narrative register`。
+> - **高级构图可选**：对镜自拍需显式锚定 `realistic mirror reflection optics` 与左右手各自位置；前景邀约互动可写 `one arm extends forward toward the lens, palm up with slender fingers gracefully curled`。
 
 ```text
-A cinematic <time of day> still photograph captured on a 35mm motion picture camera — an intimate <shot size> of <character identity; East Asian unless the user named another ethnicity; a numeric age only if the user gave one> <action> in <setting>, framed vertically in a <aspect ratio, e.g. 3:4 portrait>.
+A <candid / luminous> <time of day / setting> cinema still photograph captured <at eye level / vertically as a mirror-selfie> — an intimate <shot size, e.g. thigh-up / medium three-quarter> of <character identity; East Asian unless the user named another ethnicity; a numeric age only if the user gave one> <action, e.g. holding a chunky compact camera / reaching one hand toward the camera> in <setting>, framed vertically in a <aspect ratio, e.g. 3:4 portrait>.
 
-<Subject> is an East Asian woman in her early twenties unless the user named another ethnicity, age, or older role. Dewy even skin, smooth forehead and eye area. No numeric age, no fixed face formula, no invented mole or beauty mark. Expression and hair stay as the scene needs. An identity mark appears only when the user or the reference already has it.
+<Subject> is an East Asian woman or man in their early twenties, unless the user named another ethnicity or an older role. Dewy even skin, smooth forehead and eye area. Expression, gaze, and left/right arm placement match the scene.
 
-<Subject> wears <garments the user described, with fabric, cut, and color>. Hands hold a prop only when the user or the reference includes one.
+<Subject> wears <garments the user described, with fabric, cut, seams/hardware details, and color>. Hands hold a prop only when the user or the reference includes one.
 
-The setting is <environment details>. The primary lighting comes from <motivated practical light source 1, color & direction>, contrasted against <motivated light source 2 / rim light>.
+The setting is <environment details; if mirror-selfie, specify mirror reflection depth and left/right props>. The primary lighting comes from <motivated practical light source 1, color & direction>, contrasted against <motivated light source 2 / rim light>.
 
-Captured on a <focal length, e.g. 50mm cinema prime lens at f/2.0>. Dewy even skin on the face. Fine pores and 35mm film grain stay on the fabric and the background. <Atmospheric blacks and highlight roll-off> — photographed on real film, never CGI, never plastic, never 3D render.
+Captured with a <wide-latitude natural photographic look / wide-latitude digital cinema look> and a <focal length, e.g. 35mm-to-50mm / 50mm vintage prime lens> at a wide aperture in an <M1 candid / M1 cinematic> narrative register, rendering <realistic mirror reflection optics if mirror-selfie,> creamy optical bokeh, delicate highlight halation, and subtle peach fuzz catching the light. Dewy even skin on the face. Fine pores and 35mm film grain stay on the fabric and the background. Real photographic frame captured on a real camera, real human subject — never CGI, never plastic, never 3D render, no beauty-filter blur, no AI smoothness, no waxy or dull skin.
 
-Negative: nasolabial folds, crow's feet, forehead lines, hollow cheeks, slack jaw, mature makeup, coarse grain on the face, sharp mature bone structure.
+Negative: nasolabial folds, crow's feet, forehead lines, hollow cheeks, slack jaw, mature makeup, coarse grain on the face, sharp mature bone structure, waxy skin, beauty-filter blur.
 ```
 
-用户写了具体岁数或年长人设时，面部改回：`Real human skin with fine visible pores, soft biological subsurface scattering`，并写上用户给的年龄。颗粒可以留在皮肤上。不要加用户没提过的痣、空手或裸肩。
+走年轻脸时，不要用上面的电影剧照语气。改成明亮干净的照片：大而亮的眼睛，清楚的睫毛，浅粉唇，头发有造型。不写 cinematic、vintage parlor、natural makeup、peach fuzz。罩杯字母只写一次。
+
+代码块里的句子是给图像模型看的。块外的说明不要抄进定妆，包括「不要写年龄数字」「不要发明痣」「不要固定脸型」。用户没给的痣、空手、裸肩也不要写。用户写了具体岁数或年长人设时，面部改回：`Real human skin with fine visible pores, soft biological subsurface scattering`，并写上用户给的年龄。颗粒可以留在皮肤上。
