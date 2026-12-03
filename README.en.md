@@ -26,7 +26,7 @@
 
 ## Results
 
-Every image and clip below came straight from prompts this Skill wrote: stills on nano-banana-2 / gpt-image-2.6, video on MAGI-2 reference-to-video (YouArt, Dec 2–3, 2026). Full board: [YouArt canvas](https://youart.ai/zh/canvas/e4076f4d-e2d3-4aa3-980b-f22a42823cf2).
+Every image and clip below came straight from prompts this Skill wrote: stills on nano-banana-2 / gpt-image-2.6, video on MAGI-2 reference-to-video (Dec 2–3, 2026).
 
 <table>
 <tr>
@@ -46,9 +46,9 @@ Every image and clip below came straight from prompts this Skill wrote: stills o
 
 ![nano-banana-2 vs gpt-image-2.6 on an identical prompt](docs/compare/gpt-vs-nano.jpg)
 
-Both pairs use a word-for-word identical prompt (Skill at `9c3fe02`, one image each). gpt-image-2.6 renders everything the prompt asks for: satin sheen, heart lace, lacing, the figure. It is brighter and sharper. nano-banana-2 reads more like a candid snapshot and tones down both the costume detail and the figure. That is why stills and character sheets default to GPT Image as of [`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e).
+Each pair shares a word-for-word identical prompt, one image per model; shown are 6 of 13 still pairs. Across all 13, gpt-image-2.6 comes out brighter and sharper, renders every costume detail and curve the prompt asks for (satin, lace, lacing), and keeps the leads younger. nano-banana-2 reads like a candid snapshot and tones down both the costume and the figure. That is why stills and character sheets default to GPT Image as of [`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e).
 
-Character sheets show the same gap: nano-banana-2 on top, gpt-image-2.6 below (different characters, same template):
+The character-sheet test is cleaner still: same prompt, same reference still, only the model changes (11 pairs, 2 shown). nano-banana-2 on the left, gpt-image-2.6 on the right:
 
 ![3-panel character sheets: nano-banana-2 vs gpt-image-2.6](docs/compare/character-sheets.jpg)
 

@@ -26,7 +26,7 @@
 
 ## 成片
 
-下面所有图和视频都由本仓库 Skill 写的提示词直接生成：静帧用 nano-banana-2 / gpt-image-2.6，视频用 MAGI-2 参考生视频（YouArt，2026-12-02 至 12-03）。完整画布：[youart.ai 画布](https://youart.ai/zh/canvas/e4076f4d-e2d3-4aa3-980b-f22a42823cf2)。
+下面所有图和视频都由本仓库 Skill 写的提示词直接生成：静帧用 nano-banana-2 / gpt-image-2.6，视频用 MAGI-2 参考生视频（2026-12-02 至 12-03）。
 
 <table>
 <tr>
@@ -46,9 +46,9 @@
 
 ![同一提示词下 nano-banana-2 与 gpt-image-2.6 的对比](docs/compare/gpt-vs-nano.jpg)
 
-两组提示词逐字相同（Skill 版本 `9c3fe02`，各出 1 张）。gpt-image-2.6 把提示词里的缎面光泽、心形蕾丝、绑带、身材曲线都画出来了，画面更亮更锐；nano-banana-2 更像随手实拍，服装细节和身材都往保守方向走。所以 [`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e) 起，静帧和三格角色卡默认用 GPT Image。
+每组左右两张的提示词逐字相同，各出 1 张；图中是 13 组定妆照里的 6 组。13 组里 gpt-image-2.6 都更亮、更锐，缎面、蕾丝、绑带这些服装细节和身材曲线都按提示词画足了，人物也更显年轻；nano-banana-2 更像随手实拍，服装细节和身材都往保守方向走。所以 [`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e) 起，静帧和三格角色卡默认用 GPT Image。
 
-三格角色卡也一样，上为 nano-banana-2，下为 gpt-image-2.6（不同角色，同一套模板）：
+三格角色卡对比更干净：同一条提示词、同一张参考定妆照，只换模型（共 11 组，图中 2 组）。左为 nano-banana-2，右为 gpt-image-2.6：
 
 ![三格角色卡：nano-banana-2 与 gpt-image-2.6](docs/compare/character-sheets.jpg)
 
