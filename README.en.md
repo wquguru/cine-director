@@ -22,7 +22,7 @@
   <img src="docs/demo.gif" width="792" alt="Three vertical MAGI-2 clips: a woman in a burgundy velvet gown at a vending machine on a rainy night, a woman in a black cami and mini skirt flipping her hair mid-jump in a neon dance studio, and a girl in a pink lace dress puffing her cheeks and crossing her eyes">
 </p>
 
-<p align="center"><sub>One-line idea → cine-director writes the stills, character sheet, and video prompt → MAGI-2 renders it. The neon dance studio clip in the middle uses the current default pipeline (GPT Image stills and character sheet)</sub></p>
+<p align="center"><sub>One-line idea → cine-director writes the stills, character sheet, and video prompt → MAGI-2 renders it. The neon dance studio clip in the middle uses the current default pipeline (GPT Image stills and character sheet)<br>Full prompts for all three: <a href="docs/cases/vending-machine.md">vending machine</a> · <a href="docs/cases/neon-dance-studio.md">neon dance studio</a> · <a href="docs/cases/cross-eyed-gag.md">cross-eyed gag</a></sub></p>
 
 ## Results
 
@@ -30,17 +30,19 @@ Every image and clip below came straight from prompts this Skill wrote: stills o
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/gifs/corn-twist.gif"><br><b>Sultry, then corn</b> · 15s 9:16<br>A slow, sexy open, then at 11.4s she grabs an ear of corn and chomps it into the lens</td>
-<td width="50%" valign="top"><img src="docs/gifs/dessert-shop.gif"><br><b>Dessert shop beat-sync</b> · 16s 9:16<br>Twin tails, heart hands, cuts on the beat</td>
+<td width="50%" valign="top"><img src="docs/gifs/corn-twist.gif"><br><b>Sultry, then corn</b> · 15s 9:16<br>A slow, sexy open, then at 11.4s she grabs an ear of corn and chomps it into the lens<br><a href="docs/cases/corn-twist.md">Prompts</a></td>
+<td width="50%" valign="top"><img src="docs/gifs/dessert-shop.gif"><br><b>Dessert shop beat-sync</b> · 16s 9:16<br>Twin tails, heart hands, cuts on the beat<br><a href="docs/cases/dessert-shop.md">Prompts</a></td>
 </tr>
 </table>
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/gifs/rainy-night-towel.gif"><br><b>Drying his hair, rainy night</b> · 18s 16:9<br>Two-hander with the screen axis locked; the towel stays in hand the whole shot</td>
-<td width="50%" valign="top"><img src="docs/gifs/yellowstone-sunset.gif"><br><b>Yellowstone at sunset</b> · 18s 16:9<br>Same couple, new location, backlight and wind in the hair</td>
+<td width="50%" valign="top"><img src="docs/gifs/rainy-night-towel.gif"><br><b>Drying his hair, rainy night</b> · 18s 16:9<br>Two-hander with the screen axis locked; the towel stays in hand the whole shot<br><a href="docs/cases/rainy-night-towel.md">Prompts</a></td>
+<td width="50%" valign="top"><img src="docs/gifs/yellowstone-sunset.gif"><br><b>Yellowstone at sunset</b> · 18s 16:9<br>Same couple, new location, backlight and wind in the hair<br><a href="docs/cases/yellowstone-sunset.md">Prompts</a></td>
 </tr>
 </table>
+
+Each case lists every prompt verbatim, from still to character sheet to video. Index: [docs/cases](docs/cases/README.md).
 
 ### GPT Image vs nano banana, same prompt
 
@@ -64,18 +66,24 @@ AI video breaks on continuity: a character-sheet gray backdrop and panel borders
 
 ## Quick Start
 
-Install the Skill into Claude Code (symlinked, so `git pull` keeps it current):
+Tell Claude Code or Codex:
+
+```text
+Install the cine-director skill from https://github.com/wquguru/cine-director, then write me a 15s vertical one-take: outside a convenience store on a rainy night, a guy hands a hot Americano to a girl sheltering from the rain, all in the eyes.
+```
+
+<details><summary>Manual install</summary>
+
+Claude Code (symlinked, so `git pull` keeps it current):
 
 ```bash
-git clone git@github.com:wquguru/cine-director.git
+git clone https://github.com/wquguru/cine-director.git
 ln -s "$PWD/cine-director/skills/cine-director" ~/.claude/skills/cine-director
 ```
 
-Codex / Antigravity and other agents: open the repo directory; the agent picks up [`AGENTS.md`](AGENTS.md) and follows [`SKILL.md`](skills/cine-director/SKILL.md). Then describe the scene you want:
+Codex / Antigravity and other agents: open the repo directory; the agent picks up [`AGENTS.md`](AGENTS.md) and follows [`SKILL.md`](skills/cine-director/SKILL.md).
 
-```text
-Use cine-director to write a 15s vertical one-take: outside a convenience store on a rainy night, a guy hands an iced-turned-hot Americano to a girl sheltering from the rain, subtle tension.
-```
+</details>
 
 <details><summary>Repository layout</summary>
 
@@ -168,6 +176,14 @@ Prompts default to **MAGI-2** for everyday narrative and long-take work due to i
 
 </details>
 
+## Updates
+
+- **2026-12-02** Stills and character sheets default to GPT Image; attractive leads are framed face and figure first ([`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e))
+- **2026-12-02** Dropped default negatives that aged young leads ([`9c3fe02`](https://github.com/wquguru/cine-director/commit/9c3fe02))
+- **2026-12-02** Young East Asian leads by default, no invented moles or marks ([`64ad609`](https://github.com/wquguru/cine-director/commit/64ad609))
+- **2026-12-02** Asks about unresolved forks in the brief before generating ([`7668c17`](https://github.com/wquguru/cine-director/commit/7668c17))
+- **2026-12-02** First release: prompt archive, cine-director Skill, bilingual README ([`58b2478`](https://github.com/wquguru/cine-director/commit/58b2478))
+
 ## Roadmap
 
 - [x] Demo GIFs and a GPT Image vs nano banana comparison (see [Results](#results))
@@ -179,6 +195,7 @@ Prompts default to **MAGI-2** for everyday narrative and long-take work due to i
 
 - Maintainer: [@wquguru](https://github.com/wquguru)
 - Questions and new genres: [GitHub Issues](https://github.com/wquguru/cine-director/issues)
+- Made something with it? [Share a result](https://github.com/wquguru/cine-director/issues/new?template=showcase.yml). Want a shot written? [Request a prompt](https://github.com/wquguru/cine-director/issues/new?template=prompt-request.yml)
 - Updates: X [@wquguru](https://x.com/wquguru)
 
 ## Acknowledgements

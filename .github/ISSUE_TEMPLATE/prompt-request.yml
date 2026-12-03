@@ -1,0 +1,26 @@
+name: 求提示词 / Request a prompt
+description: 说一个想拍的画面，我们用 cine-director 写出来 / Describe a shot you want; we'll write it with cine-director.
+title: "[求提示词] "
+labels: ["prompt-request"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 想拍什么 / The shot
+      placeholder: 雨夜便利店门口，男生把热美式递给躲雨的女生，眼神戏拉满。
+    validations:
+      required: true
+  - type: input
+    id: spec
+    attributes:
+      label: 时长与画幅 / Length and aspect ratio
+      placeholder: 15s 9:16
+  - type: input
+    id: model
+    attributes:
+      label: 目标视频模型 / Target video model
+      placeholder: MAGI-2 / Seedance 2.5 / MiniMax-h3
+  - type: textarea
+    id: refs
+    attributes:
+      label: 参考图或参考视频（可选）/ Reference images or video (optional)

@@ -1,0 +1,41 @@
+name: 投稿成片 / Share a result
+description: 用 cine-director 写的提示词出了片，投稿到案例库 / Made something with cine-director? Share it for the case gallery.
+title: "[成片] "
+labels: ["showcase"]
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: 你对 agent 说的那句话 / What you asked the agent
+      placeholder: 用 cine-director 帮我写一条 15 秒竖屏一镜到底：……
+    validations:
+      required: true
+  - type: textarea
+    id: prompts
+    attributes:
+      label: Skill 输出的提示词 / Prompts the Skill wrote
+      description: 定妆照、三格角色卡、视频提示词，能贴多少贴多少 / Stills, character sheet, video prompt, as many as you have.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: models
+    attributes:
+      label: 用的模型 / Models used
+      placeholder: gpt-image-2.6 + MAGI-2 / Seedance 2.5 / MiniMax-h3 …
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 成片 / Result
+      description: 拖进 GIF / MP4，或贴链接 / Drop a GIF or MP4, or paste a link.
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 授权 / Permission
+      options:
+        - label: 同意把成片和提示词收进本仓库案例库并署名 / I agree to have the result and prompts added to the case gallery with credit.
+          required: true

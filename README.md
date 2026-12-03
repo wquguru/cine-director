@@ -22,7 +22,7 @@
   <img src="docs/demo.gif" width="792" alt="三条 MAGI-2 竖屏成片：雨夜贩卖机前的酒红丝绒长裙女生、霓虹练舞室里甩发起跳的黑色吊带短裙女生、粉色蕾丝裙女生鼓腮斗鸡眼破功">
 </p>
 
-<p align="center"><sub>一句话描述 → cine-director 写定妆照、三格角色卡和视频提示词 → MAGI-2 出片。中间这条「霓虹练舞室」是当前默认管线（GPT Image 定妆 + 角色卡）的成片</sub></p>
+<p align="center"><sub>一句话描述 → cine-director 写定妆照、三格角色卡和视频提示词 → MAGI-2 出片。中间这条「霓虹练舞室」是当前默认管线（GPT Image 定妆 + 角色卡）的成片<br>三条的完整提示词：<a href="docs/cases/vending-machine.md">贩卖机</a> · <a href="docs/cases/neon-dance-studio.md">霓虹练舞室</a> · <a href="docs/cases/cross-eyed-gag.md">斗鸡眼</a></sub></p>
 
 ## 成片
 
@@ -30,17 +30,19 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/gifs/corn-twist.gif"><br><b>擦边反转啃玉米</b> · 15s 9:16<br>性感开场，11.4 秒抄起玉米怼脸啃，破功</td>
-<td width="50%" valign="top"><img src="docs/gifs/dessert-shop.gif"><br><b>甜品店卡点转场</b> · 16s 9:16<br>街边甜品店门口，双马尾卡点比心</td>
+<td width="50%" valign="top"><img src="docs/gifs/corn-twist.gif"><br><b>擦边反转啃玉米</b> · 15s 9:16<br>性感开场，11.4 秒抄起玉米怼脸啃，破功<br><a href="docs/cases/corn-twist.md">提示词</a></td>
+<td width="50%" valign="top"><img src="docs/gifs/dessert-shop.gif"><br><b>甜品店卡点转场</b> · 16s 9:16<br>街边甜品店门口，双马尾卡点比心<br><a href="docs/cases/dessert-shop.md">提示词</a></td>
 </tr>
 </table>
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/gifs/rainy-night-towel.gif"><br><b>雨夜擦发</b> · 18s 16:9<br>双人，左右轴线锁死，毛巾持握状态跨全片</td>
-<td width="50%" valign="top"><img src="docs/gifs/yellowstone-sunset.gif"><br><b>黄石山顶夕阳</b> · 18s 16:9<br>同一对角色换景，逆光与风吹发丝</td>
+<td width="50%" valign="top"><img src="docs/gifs/rainy-night-towel.gif"><br><b>雨夜擦发</b> · 18s 16:9<br>双人，左右轴线锁死，毛巾持握状态跨全片<br><a href="docs/cases/rainy-night-towel.md">提示词</a></td>
+<td width="50%" valign="top"><img src="docs/gifs/yellowstone-sunset.gif"><br><b>黄石山顶夕阳</b> · 18s 16:9<br>同一对角色换景，逆光与风吹发丝<br><a href="docs/cases/yellowstone-sunset.md">提示词</a></td>
 </tr>
 </table>
+
+每个案例都列出了定妆照、三格角色卡到视频的全部提示词原文，索引见 [docs/cases](docs/cases/README.md)。
 
 ### GPT Image 对比 nano banana：同一条提示词
 
@@ -64,20 +66,26 @@ AI 视频翻车多半出在连续性：角色卡灰底和分栏边框进了正�
 
 ## 快速开始
 
-把 Skill 装进 Claude Code（软链接，仓库更新后自动生效）：
+对 Claude Code / Codex 说一句：
+
+```text
+安装 https://github.com/wquguru/cine-director 里的 cine-director skill，然后帮我写一条 15 秒竖屏一镜到底：下雨夜的便利店门口，男生把热美式递给躲雨的女生，眼神戏拉满。
+```
+
+<details><summary>手动安装</summary>
+
+Claude Code（软链接，`git pull` 后自动生效）：
 
 ```bash
-git clone git@github.com:wquguru/cine-director.git
+git clone https://github.com/wquguru/cine-director.git
 ln -s "$PWD/cine-director/skills/cine-director" ~/.claude/skills/cine-director
 ```
 
-Codex / Antigravity 等其他 Agent：在本仓库目录里打开即可，Agent 会读取 [`AGENTS.md`](AGENTS.md) 并按 [`SKILL.md`](skills/cine-director/SKILL.md) 生成。然后说一句你的画面想法：
+Codex / Antigravity 等其他 Agent：在本仓库目录里打开即可，Agent 会读取 [`AGENTS.md`](AGENTS.md) 并按 [`SKILL.md`](skills/cine-director/SKILL.md) 生成。
 
-```text
-用 cine-director 帮我写一条 15 秒竖屏一镜到底：下雨夜的便利店门口，男生把热美式递给躲雨的女生，眼神戏拉满。
-```
+</details>
 
-<details><summary>仓库目录与手动使用方式</summary>
+<details><summary>仓库目录</summary>
 
 ```text
 cine-director/
@@ -173,6 +181,14 @@ Skill 默认输出 **MAGI-2** 规格的提示词作为日常主力（性价比�
 
 </details>
 
+## 更新
+
+- **2026-12-02** 静帧和三格角色卡默认用 GPT Image，主角构图改为脸和身材优先（[`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e)）
+- **2026-12-02** 去掉会把年轻主角拍老的默认负面词（[`9c3fe02`](https://github.com/wquguru/cine-director/commit/9c3fe02)）
+- **2026-12-02** 默认年轻东亚主角，不再凭空加痣等标记（[`64ad609`](https://github.com/wquguru/cine-director/commit/64ad609)）
+- **2026-12-02** 需求里还有没定的关键分歧时，先问再生成（[`7668c17`](https://github.com/wquguru/cine-director/commit/7668c17)）
+- **2026-12-02** 首发：原始提示词归档、cine-director Skill、中英 README（[`58b2478`](https://github.com/wquguru/cine-director/commit/58b2478)）
+
 ## 路线图
 
 - [x] 成片动图与 GPT Image / nano banana 对比（见[成片](#成片)）
@@ -184,6 +200,7 @@ Skill 默认输出 **MAGI-2** 规格的提示词作为日常主力（性价比�
 
 - 维护者：[@wquguru](https://github.com/wquguru)
 - 问题、想法、新题材：[GitHub Issues](https://github.com/wquguru/cine-director/issues)
+- 投稿成片：[提交案例](https://github.com/wquguru/cine-director/issues/new?template=showcase.yml)；想拍什么画面：[求提示词](https://github.com/wquguru/cine-director/issues/new?template=prompt-request.yml)
 - 更新和后续案例：X [@wquguru](https://x.com/wquguru)
 
 ## 致谢
