@@ -32,9 +32,9 @@
 
 ---
 
-## 模板 2：单人定妆图（英文）
+## 模板 2：单人定妆图（英文，年轻/惊艳/纯欲默认）
 
-定妆图和三格角色卡默认用 GPT Image 生成。年轻脸，以及惊艳、抓眼、纯欲、辣妹，用下面的代码块。电影剧照、`wide-latitude`、`peach fuzz`、`highlight halation` 不写进这块。用户明确要电影叙事剧照、且写了年长人设时，才改回脸上有毛孔的电影剧照。
+定妆图和三格角色卡默认用 GPT Image 生成。年轻脸，以及惊艳、抓眼、纯欲、辣妹，用下面的代码块。电影剧照、`wide-latitude`、`peach fuzz`、`highlight halation` 不写进这块。**如果是普通日常穿搭、街采路人/博主、非东亚或年长人设（且不需要露腰/挤胸的观赏性造型），请改用文末「模板 3：通用写实人物定妆图」或直接生成「模板 1 三格角色卡」**。
 
 用户要惊艳、抓眼、荷尔蒙、纯欲、辣妹，或年轻脸定妆时，复制下面这块，不要复制旧的电影剧照句：
 
@@ -53,3 +53,21 @@ Negative: plain face, tired eyes, small dull eyes, doll eyes, glass skin, beauty
 不要在这块里写平视站好、双手自然下垂、中性闭唇、cinematic、vintage parlor、natural makeup、peach fuzz、wide-latitude、highlight halation。角色卡右格的闭唇不要抄进这块。
 
 代码块里的句子是给图像模型看的。块外的说明不要抄进定妆，包括「不要写年龄数字」「不要发明痣」「不要固定脸型」。用户没给的痣、空手、裸肩也不要写。用户写了具体岁数或年长人设时，面部改回：`Real human skin with fine visible pores, soft biological subsurface scattering`，并写上用户给的年龄。颗粒可以留在皮肤上。
+
+---
+
+## 模板 3：通用写实人物定妆图（日常/街采/非性感默认，英文）
+
+> **适用场景**：街头采访、UGC 日常写实、多元族裔或年长角色（如老人、路人、休闲穿搭博主），需要保留真实毛孔与自然日常质感、且**不套用**模板 2 的露腰/挤胸/封面妆默认值时使用。默认用 **GPT Image** 生成；下游若接入参考视频复刻，建议继续经**模板 1** 转为三格角色卡。
+
+```text
+A natural, candid-style studio or daylight portrait photograph, vertical <aspect ratio>. <Age, gender, and ethnicity/appearance matching the user prompt or reference, e.g., A Gen Z woman in her early twenties / An elderly bearded man resembling Santa Claus>.
+
+<Facial features, hairstyle, expression: natural, approachable expression, authentic eye contact, natural eyebrows, realistic hair strands>. Real human skin with natural texture and fine visible pores, subtle natural blemishes or age-appropriate lines when applicable, zero beauty-filter smoothing.
+
+<Subject> wears <exact everyday or character outfit, fabric texture, fit, and footwear — e.g., brown off-the-shoulder knit sweater, oversized charcoal jeans, and brown shoes / red velvet Santa suit with white fur trim and black boots>. Natural relaxed posture, natural hand placement.
+
+Soft, even practical or daylight illumination showing accurate fabric weave and natural skin subsurface scattering. Shot on a 35mm or 50mm lens. Authentic real-world photograph, never CGI, never plastic, never airbrushed.
+
+Negative: beauty filter, plastic skin, airbrushed smoothing, porcelain doll skin, exaggerated glamour makeup, studio fashion posing, identity drift, distorted hands, extra fingers, CGI render.
+```

@@ -145,6 +145,62 @@ NEGATIVE / 全片负面约束：
 
 ---
 
+## 模板 C-2：多角色参考视频复刻 + 对白替换体 (`{image1..N}` + `{video1}` + `{script}`)
+
+> **适用场景**：上传 `{video1}` 作为动作、微表情、道具交互、运镜、硬切与场景参考，结合 1–N 张角色卡（`{image1}`、`{image2}`…）替换角色身份，同时**忽略原视频对白**、注入 `{script}` 生成单人或双人原创人声（如街采、双人互动、手持 iPhone 伪纪实）。
+
+```text
+Create a hyper-realistic <duration>-second <vertical 9:16 / horizontal 16:9> <handheld iPhone / camera style> <scene type, e.g., street interview> featuring <Role A> from {image1} and <Role B> from {image2}.
+
+Use {video1} as the strict visual reference for movements, facial expressions, <prop handling, e.g., microphone handling>, camera angles, framing, editing, background and overall aesthetic.
+
+CHARACTER IDENTITY:
+Strictly preserve <both / all> characters’ exact facial features, hairstyles, skin tones, body proportions and outfits from their respective character sheets (if using 3-panel character sheets, completely ignore panel dividers, white borders, flat 18% gray backgrounds and flat studio lighting).
+<Role A wears exact outfit description from {image1}, including footwear.> <Role B wears exact outfit description from {image2}, including footwear.>
+Never modify their outfits. Preserve <shared/scene props from {video1}, e.g., the microphone and black handbag> as scene props.
+
+SCENE & BACKGROUND:
+Recreate the exact <urban / indoor> environment from {video1}, including <concrete sidewalk, storefronts, architectural textures, reflections, practical/natural daylight, background activity and spatial continuity>.
+Re-light {image1} and {image2} using {video1}’s natural/practical environment lighting, shadows and reflections.
+
+PERFORMANCE:
+<Role A energy & micro-expressions: e.g., authentic Gen Z energy, spontaneous eyebrow movements, natural blinking, head tilts, brief glances toward the camera, expressive free-hand gestures.>
+<Role B energy & micro-expressions: e.g., relaxed, friendly and slightly amused stranger reaction.>
+Precisely reproduce <prop choreography from {video1}, e.g., microphone finger placement, wrist rotations, elbow movements and arm extensions: kept near mouth while speaking, extended toward the other speaker during their answer, naturally retracted afterward>.
+
+CAMERA & EDITING:
+00:00–00:<t1> — <Recreate shot 1 framing, movement rhythm, gestures and expressions.>
+00:<t1>–00:<t2> — <Reproduce abrupt hard cut to shot 2; speaker asks/acts and extends prop toward listener.>
+00:<t2>–00:<t3> — <Listener responds naturally while first speaker listens without mouthing along; camera movement matches reference.>
+00:<t3>–00:<duration> — <Final beat: retract prop, glance/react toward camera.>
+Use authentic <handheld iPhone footage, vertical 9:16, natural camera shake, realistic skin texture, visible pores, natural shadows, smartphone compression and subtle motion blur>.
+
+EXACT SCRIPT:
+“{script}”
+
+VOICE & DELIVERY:
+Generate <two original, realistic voices: e.g., a casual, expressive young female voice and a deep, slightly textured male voice>.
+<Both characters / Speaker> must sound conversational and spontaneous, not scripted or promotional.
+Synchronize facial expressions, gestures and <prop positioning / microphone positioning> with each speaker’s dialogue. Preserve natural <street ambience, distant traffic, footsteps and realistic microphone audio>.
+
+STRICT REQUIREMENTS:
+* Exactly <duration> seconds.
+* Preserve <both / all> character sheet identities and outfits.
+* Match the reference’s movements, <prop choreography> and hard cuts.
+* Speak only the provided script, word for word.
+* Ignore the original dialogue.
+* Start speaking immediately.
+* Accurate lip sync and speaker separation.
+* No invented, repeated or skipped words.
+* No subtitles, captions or text overlays.
+* No additional cuts, transitions or B-roll.
+* No background music.
+* No beauty filters or artificial stabilization.
+* No identity drift or distorted hands.
+```
+
+---
+
 ## 模板 D：纯文生视频结构化 Schema (`# global_caption`)
 
 > **适用场景**：无参考图纯文生视频、多实体/多道具/高工业质感短片（30s 左右，8–10 镜），需要严格的实体 ID 与声效 ID 映射。
@@ -200,38 +256,38 @@ generation_requirements:<纯文生视频 | 切镜次数与时间点 | 对白与�
 
 ---
 
-## 模板 F：UGC 博主口播 / 有线耳机自拍体 (`MAGI-2` / `Wan 3.0 Prime`)
+## 模板 F：UGC 口播自拍 / 无参考视频街采对话体 (`MAGI-2` / `Wan 3.0 Prime`)
 
-> **适用场景**：15 秒竖屏单人固定机位口播、Instagram Reel / 抖音博主分享、有完整口播文案（`{script}`）且追求“不完美手机实拍真实感”。
+> **适用场景**：13–15 秒竖屏单人固定机位口播、Instagram Reel / 抖音博主分享，或**无 `{video1}` 仅靠 `{image1}`（+ `{image2}`）**的双人街头采访/UGC 对话（有完整台词 `{script}` 且追求“不完美手机实拍真实感”）。
 
 ```text
-Create a hyper-realistic 15-second vertical iPhone video featuring the person from {image1} (or @图片1＝<角色中文名>).
+Create a hyper-realistic <13-15>-second vertical iPhone video featuring the person from {image1} (or @图片1＝<角色中文名>)<and optional {image2}＝Role B for street interview / duet>.
 
-Use {image1} as the exclusive character identity reference. Strictly preserve facial features, hairstyle, skin tone, and physical characteristics throughout the entire video (if using a 3-panel character sheet, completely ignore panel dividers, gray background, and flat studio lighting).
+Use {image1} <and {image2}> as the exclusive character identity reference(s). Strictly preserve facial features, hairstyles, skin tone, outfits, and physical characteristics throughout the entire video (if using 3-panel character sheets, completely ignore panel dividers, white borders, flat 18% gray background, and flat studio lighting).
 
 SCENE & BACKGROUND:
-<人物坐姿/站姿、日常居家穿着与物理接触（如坐在纹理米色扶手椅上、单膝微曲）>
-<室内实际环境与实际光源（如落地灰窗帘、深色木饰面、2800K 暖琥珀色 LED 灯带）>
-<核心真实感道具：如手捏白色有线耳机麦克风贴近嘴边，耳机线自然垂落胸前毛衣>
+<单人：坐姿/站姿、日常穿着与室内实际光源；双人街采：城市街道/便利店橱窗/自然日光 + 显式空间轴线（如 Interviewer stays on frame-left facing right; Interviewee stays on frame-right facing left）>
+<核心真实感道具与归属：如单人手捏白色有线耳机麦贴近嘴边；或双人街采右手持黑色手持麦、左肩背黑色单肩包>
 
 PERFORMANCE:
-<自然分享感：对好友倾诉而非念稿，频繁微挑眉、自然眨眼、眼神微亮、自发浅笑、轻歪头/点头、以及偶尔视线短暂移开镜头 (occasional glances away from the camera)>
-<另一只空余手随语义做捏指、摊掌、轻点等自然手势，头肩上身持续灵动起伏，严禁机械呆板>
+<自然分享/街采能量：频繁微挑眉、自然眨眼、眼神微亮、自发浅笑、轻歪头/点头、以及偶尔视线短暂移开镜头 (occasional glances away from the camera)>
+<单人：空余手随语义做自然手势；双人街采：麦克风状态机（说话者贴近嘴边 → 提问后伸臂递向对方 → 听者闭嘴倾听不抢口型 → 结束收回）>
 
-CAMERA & LIGHTING:
-Authentic iPhone front-camera recording, vertical 9:16, medium-wide framing.
-Position the camera slightly below eye level, with generous negative space above the head.
-Use warm indoor practical lighting, realistic skin texture, visible pores, natural shadows, subtle low-light noise, smartphone compression, and realistic motion blur.
+CAMERA & LIGHTING (or CAMERA & EDITING if street interview):
+Authentic iPhone <front-camera / handheld operator> recording, vertical 9:16, <medium-wide framing / natural handheld shake>.
+<单人固定机位：Position the camera slightly below eye level, with generous negative space above the head.>
+<双人街采可选 1–2 次硬切时间轴：00:00–00:t1 handheld walking shot → 00:t1–00:t2 abrupt hard cut to wide two-person shot → 00:t2–end slow push-in & reaction.>
+Use <warm indoor practical lighting / natural street daylight>, realistic skin texture, visible pores, natural shadows, <subtle low-light noise>, smartphone compression, and realistic motion blur.
 
 EXACT SCRIPT:
 “{script}”
 
 VOICE & DELIVERY:
-Generate a realistic voice with natural conversational pacing, dynamic intonation, subtle breaths, and spontaneous pitch variations. Synchronize facial expressions, eyebrow movements, hand gestures, and emotional intensity with the script.
+Generate <a realistic voice / two distinct original realistic voices (e.g., casual young female voice and deep textured male voice)> with natural conversational pacing, dynamic intonation, subtle breaths, and spontaneous pitch variations. Synchronize facial expressions, eyebrow movements, hand gestures, <microphone positioning>, and emotional intensity with each speaker’s lines. <Preserve natural street ambience when outdoors.>
 
 STRICT REQUIREMENTS:
-Exactly 15 seconds. Speak only the provided script, word for word. Start speaking immediately. Accurate lip sync.
-No invented, repeated, or skipped words. No on-screen text, subtitles, or captions. No cuts, transitions, graphics, or B-roll. No background music. No beauty filters or artificial skin smoothing. No identity drift or distorted hands. No exaggerated acting.
+Exactly <13-15> seconds. Speak only the provided script, word for word. Start speaking immediately. Accurate lip sync <and speaker separation>.
+No invented, repeated, or skipped words. No on-screen text, subtitles, or captions. <Single-person: No cuts, transitions, graphics, or B-roll. / Street interview: No additional cuts beyond the specified timeline.> No background music. No beauty filters or artificial skin smoothing. No identity drift or distorted hands. No exaggerated acting.
 Prioritize natural expressiveness, spontaneous gestures, realistic facial movements, and imperfect smartphone recording quality.
 ```
 
@@ -240,6 +296,7 @@ Prioritize natural expressiveness, spontaneous gestures, realistic facial moveme
 ## 模板 G：时尚 OOTD / 平面 UI 交互卡点变装体 (`MAGI-2` / `Seedance 2.5`)
 
 > **适用场景**：10–25 秒时尚 Lookbook、虚拟试衣、潘通色卡 / 登机牌相框 / 试衣镜 / 手机 UI 鼠标指针交互、强鼓点卡点变装大片（真人实拍立体感 × 平面设计视觉层）。
+> **换装数量与文字控装**：默认按 **8 套**高反差快节奏变装设计（除非用户明确只要 2–4 套）；用 `@图片1` 锁定基准身份（可选 `@图片2` 锚定收尾高定造型），其余造型通过高对比色彩、材质与剪裁文字描述精确控制，按 `120–135 BPM` 每拍零帧硬切（若平台单段时长受限，则拆成多段各 4 套接力生成后拼接）。
 > **能力边界提示**：本仓库主打“单段一镜到底 AI 直出”，模板 G 仅作为 AI 直出简化版（约还原 60%–70%）。如需 100% 还原高清矢量 UI/印刷文字与 3DGS 空间穿梭，请在输出时主动提示用户采用“AI 多段白底素材 + 3DGS + AE 后期合成 + 鼓点精剪”（当前 Skill 暂未覆盖后期工程流）。
 
 ```text
@@ -394,3 +451,15 @@ NEGATIVE:
 2. 拆镜清单（白底动态素材）：按造型分段，每段写时长、动作、底色和脚底接触阴影。各段机位与焦段相同。
 3. 鼓点节拍表（BPM Beat Sheet）：按用户要的 BPM 列出每次硬切落在哪一拍。
 ```
+
+---
+
+## 附录：OpenDesign Cloud API (`magi-2`) 调用速查
+
+- **模型能力自检**：`GET https://amr-link.open-design.ai/api/v1/media/models`（实测 `magi-2`：`max_input_images: 5`、`resolution: "1080p"`、`ratios: ["16:9","4:3","1:1","3:4","9:16","21:9"]`、`durations: [4, 5]`）。
+- **参考图上传（三步拿 `asset_id`）**：
+  1. `POST /api/v1/media/uploads`（`{"mime_type":"image/png","size_bytes":...}`，带 `Idempotency-Key`）→ 返回 `asset_id` 与 `upload_url`；
+  2. `PUT <upload_url>`（仅传 `Content-Type` 与文件二进制，不带 `Authorization`）；
+  3. `POST /api/v1/media/uploads/{asset_id}/commit`（空 JSON `{}`，带 `Idempotency-Key`）。
+- **提交任务**：`POST /api/v1/media/videos/tasks`（带 `Authorization: Bearer ${OPENDESIGN_API_KEY}` 与 `Idempotency-Key`），`images` 数组传入 `{"asset_id": "...", "role": "reference" | "first_frame"}`，返回 `202` 与 `task_id`。
+- **轮询与下载**：轮询 `GET /api/v1/media/videos/tasks/{task_id}` 至 `status == "succeeded"`，随后 `GET /api/v1/media/videos/tasks/{task_id}/content` 下载视频。
