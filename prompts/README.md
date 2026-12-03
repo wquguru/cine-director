@@ -1,6 +1,8 @@
-# 原始提示词系统归档（John @johnAGI168）
+# 原始提示词归档
 
-本目录按**生产阶段与提示词架构**系统归档 John（`@johnAGI168`）的原始提示词与工作流笔记，共收录 22 份原始提示词（已去重：大峡谷求婚提示词在原始素材中重复出现一次，仅保留一份完整版）与 1 份工作流/模型选型笔记。
+本目录按**生产阶段与提示词架构**归档多位创作者的原始提示词，原文保持不动。未在文件头标注作者的篇目来自 John（[@johnAGI168](https://x.com/johnAGI168)）。另有创作者包括陶阿狗君（[@taoagou_X](https://x.com/taoagou_X)），具体篇目以各文件头部的作者字段为准。
+
+共收录 23 份提示词（已去重：大峡谷求婚提示词在原始素材中重复出现一次，仅保留一份完整版）与 1 份工作流/模型选型笔记。
 
 ## 目录索引
 
@@ -23,6 +25,7 @@
 | [06-beach-3a-game-comedy.md](./video-director/06-beach-3a-game-comedy.md) | 3A 开放世界海滩喜剧 | 20s / 16:9 | 实时光追游戏实机风、禁 UI、第三人称环绕跟拍 |
 | [07-office-ruler-discipline.md](./video-director/07-office-ruler-discipline.md) | 总裁办公室戒尺训诫 | 19s / 16:9 | 严格 2 次硬切回同机位、受力反应递进、防走光/防暴力约束 |
 | [08-handheld-selfie-pov.md](./video-director/08-handheld-selfie-pov.md) | 手机前置单手自拍大特写 | 15s / 9:16 | 反稳定器（防三脚架/云台）、呼吸下沉、真实背景视差与自动测光 |
+| [09-ugc-iphone-talking-head-wan3.md](./video-director/09-ugc-iphone-talking-head-wan3.md) | iPhone 室内有线耳机 UGC 口播 | 15s / 9:16 | `Wan 3.0 Prime` / `MAGI-2`、`{image1}` + `{script}`、低光噪点压缩感、逐字口播防加词 |
 
 ### 3. 多镜头分镜叙事提示词（`video-storyboard/`）
 > 结构特征：`SUBJECT`（`@图片` 仅声明一次）+ `ENVIRONMENT / 空间轴线` + `AUDIO`（0.1s 级时间戳）+ `SHOT 1..N` + `NEGATIVE`（含综艺体/分屏体/纯文生 Schema 体）

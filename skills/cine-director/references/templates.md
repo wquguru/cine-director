@@ -197,3 +197,83 @@ generation_requirements:<纯文生视频 | 切镜次数与时间点 | 对白与�
 > **适用场景**：6–10 秒角色卡动态展示，左幅连续口型说话、右幅全身 360° 转身 + 服饰细节硬切。
 
 核心模块：`【生成目标】` → `【参考素材职责】`（明确左/中/右三格分工，声明左格无头仅为展示方式）→ `【分屏构图】` → `【人物状态】` → `【事件脚本】`（分秒写清左幅/右幅各自动作）→ `【声音】`（精确断句与停顿）→ `【保持一致】`。
+
+---
+
+## 模板 F：UGC 博主口播 / 有线耳机自拍体 (`MAGI-2` / `Wan 3.0 Prime`)
+
+> **适用场景**：15 秒竖屏单人固定机位口播、Instagram Reel / 抖音博主分享、有完整口播文案（`{script}`）且追求“不完美手机实拍真实感”。
+
+```text
+Create a hyper-realistic 15-second vertical iPhone video featuring the person from {image1} (or @图片1＝<角色中文名>).
+
+Use {image1} as the exclusive character identity reference. Strictly preserve facial features, hairstyle, skin tone, and physical characteristics throughout the entire video (if using a 3-panel character sheet, completely ignore panel dividers, gray background, and flat studio lighting).
+
+SCENE & BACKGROUND:
+<人物坐姿/站姿、日常居家穿着与物理接触（如坐在纹理米色扶手椅上、单膝微曲）>
+<室内实际环境与实际光源（如落地灰窗帘、深色木饰面、2800K 暖琥珀色 LED 灯带）>
+<核心真实感道具：如手捏白色有线耳机麦克风贴近嘴边，耳机线自然垂落胸前毛衣>
+
+PERFORMANCE:
+<自然分享感：对好友倾诉而非念稿，频繁微挑眉、自然眨眼、眼神微亮、自发浅笑、轻歪头/点头、以及偶尔视线短暂移开镜头 (occasional glances away from the camera)>
+<另一只空余手随语义做捏指、摊掌、轻点等自然手势，头肩上身持续灵动起伏，严禁机械呆板>
+
+CAMERA & LIGHTING:
+Authentic iPhone front-camera recording, vertical 9:16, medium-wide framing.
+Position the camera slightly below eye level, with generous negative space above the head.
+Use warm indoor practical lighting, realistic skin texture, visible pores, natural shadows, subtle low-light noise, smartphone compression, and realistic motion blur.
+
+EXACT SCRIPT:
+“{script}”
+
+VOICE & DELIVERY:
+Generate a realistic voice with natural conversational pacing, dynamic intonation, subtle breaths, and spontaneous pitch variations. Synchronize facial expressions, eyebrow movements, hand gestures, and emotional intensity with the script.
+
+STRICT REQUIREMENTS:
+Exactly 15 seconds. Speak only the provided script, word for word. Start speaking immediately. Accurate lip sync.
+No invented, repeated, or skipped words. No on-screen text, subtitles, or captions. No cuts, transitions, graphics, or B-roll. No background music. No beauty filters or artificial skin smoothing. No identity drift or distorted hands. No exaggerated acting.
+Prioritize natural expressiveness, spontaneous gestures, realistic facial movements, and imperfect smartphone recording quality.
+```
+
+---
+
+## 模板 G：时尚 OOTD / 平面 UI 交互卡点变装体 (`MAGI-2` / `Seedance 2.5`)
+
+> **适用场景**：10–25 秒时尚 Lookbook、虚拟试衣、潘通色卡 / 登机牌相框 / 试衣镜 / 手机 UI 鼠标指针交互、强鼓点卡点变装大片（真人实拍立体感 × 平面设计视觉层）。
+> **能力边界提示**：本仓库主打“单段一镜到底 AI 直出”，模板 G 仅作为 AI 直出简化版（约还原 60%–70%）。如需 100% 还原高清矢量 UI/印刷文字与 3DGS 空间穿梭，请在输出时主动提示用户采用“AI 多段白底素材 + 3DGS + AE 后期合成 + 鼓点精剪”（当前 Skill 暂未覆盖后期工程流）。
+
+```text
+MAGI-2 / 时尚平面交互卡点变装导演提示词
+Duration：<12–24>秒
+Aspect ratio：<9:16竖屏 或 2:3>
+Overall style：高定时尚平面设计与真人实拍混搭质感（Editorial Fashion Lookbook × Graphic Design），50mm 标准定焦镜头，真实皮肤毛孔与织物纹理，180°快门运动模糊。60:30:10 色彩配比：60% <纯白无影棚底 / 极简室内底> / 30% <高饱和度彩色穿搭与对应平面道具> / 10% <黑色印刷字体与鞋底接触阴影>。严禁人物变成 2D 纸片或 CG 塑料人，保持真人物理立体感与平面设计层的强烈材质反差。
+
+SUBJECT / 角色与变装资产绑定：
+@图片1＝【<主角名>】（基准身份与初始造型，脚下有真实接触阴影）。
+@图片2＝【造型B】（第二套完整 OOTD 描述）。
+@图片3＝【造型C】（第三套完整 OOTD 描述）。
+（@图片编号仅在此处声明一次，正文与负面约束一律使用中文名指代。）
+
+ENVIRONMENT / 平面交互设计层：
+<纯白无缝摄影棚背景 (#FFFFFF) 或实景底；明确声明悬浮/包裹人物的平面交互元素，如：超大实体潘通色卡、登机牌边框、双面试衣镜与艺术画框、手绘白色涂鸦箭头、或手机聊天界面与像素鼠标指针>
+
+AUDIO / 鼓点、人声采样与拟音（严格按时间）：
+- 0.0s–<t1>：<前奏 + 极简英文采样或环境音>
+- <t1>：<重低音鼓点落点 + 换装触发音效（响指声 / 快门咔嚓声 / 纸张抽拉声 / 鼠标点击声）>
+- <t1>–<总时长>：<95–115 BPM 强节奏鼓点贯穿，每次换装硬切 0 帧咬合重拍>
+
+--------------------------------------------------------------------------------
+
+SHOT 1（0.0s-<t1>）| 基准开场与平面载体入画
+...（7要素展开：0.0s 已在律动/步行中，建立人物立体感与平面道具空间关系）
+
+SHOT 2（<t1>-<t2>）| 鼓点卡点·触发变装（造型B）
+...（7要素展开：明确写出换装触发器——打响指 / 360°背身自转 / 镜面踏步 / 色卡扫过 / 鼠标点击，同步切换平面设计层文字或配色）
+
+SHOT 3..N（依次覆盖至总时长终点，结尾可定格为杂志海报排版或相机取景框）
+
+--------------------------------------------------------------------------------
+
+NEGATIVE / 全片负面约束：
+静止发呆开场，换装缓慢渐变叠化，人物纸片化，人物变成2D平面贴图，脚底悬浮无阴影，改变主角面部五官或发型，多手多指，手部穿模，转身时头身错位，背景灰暗脏污，字幕，水印，多余路人，动漫渲染，塑料CG皮肤。
+```

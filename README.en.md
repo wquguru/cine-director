@@ -1,12 +1,12 @@
-<h1 align="center">john-ai-video</h1>
+<h1 align="center">Cine Director</h1>
 
-<p align="center">Turn a one-line creative idea into production-ready, physically coherent AI video director prompts and 3-panel character sheets (distilled from John @johnAGI168's methodology, defaulting to MAGI-2)</p>
+<p align="center">One sentence in, a shootable director prompt and a 3-panel character sheet out. Default is a one-take. Default model is MAGI-2.</p>
 
 <p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a></p>
 
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_Start-One--line_Install-E8552B?style=for-the-badge" alt="Quick Start" height="36"></a>
-  <a href="prompts/README.md"><img src="https://img.shields.io/badge/Prompts-22_Archived-15171C?style=for-the-badge" alt="Prompts Archive" height="36"></a>
+  <a href="prompts/README.md"><img src="https://img.shields.io/badge/Prompts-23_Archived-15171C?style=for-the-badge" alt="Prompts Archive" height="36"></a>
   <a href="https://x.com/wquguru"><img src="https://img.shields.io/badge/Follow-@wquguru-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow @wquguru on X" height="36"></a>
 </p>
 
@@ -20,35 +20,35 @@
 
 ## Why it exists
 
-AI video breaks on continuity: a character-sheet gray backdrop and panel borders leak into the shot, reverse angles cross the axis, coats and bags appear or vanish, and the person stares blankly at second 0. This repo turns John's ([@johnAGI168](https://x.com/johnAGI168)) directing rules into a routed Skill, so an agent writes a prompt you can paste into the model under the same constraints.
+AI video breaks on continuity: a character-sheet gray backdrop and panel borders leak into the shot, reverse angles cross the axis, coats and bags appear or vanish, and the person stares blankly at second 0. Cine Director turns several creators' working prompts into one routed Skill, so an agent writes a prompt you can paste into the model under the same directing rules. The default route is a one-take. Storyboards, replication, and talking-head prompts are branches.
 
 ## Quick Start
 
 Install the Skill into Claude Code (symlinked, so `git pull` keeps it current):
 
 ```bash
-git clone git@github.com:wquguru/john-ai-video.git
-ln -s "$PWD/john-ai-video/skills/john-ai-video" ~/.claude/skills/john-ai-video
+git clone git@github.com:wquguru/cine-director.git
+ln -s "$PWD/cine-director/skills/cine-director" ~/.claude/skills/cine-director
 ```
 
-Codex / Antigravity and other agents: open the repo directory; the agent picks up [`AGENTS.md`](AGENTS.md) and follows [`SKILL.md`](skills/john-ai-video/SKILL.md). Then describe the scene you want:
+Codex / Antigravity and other agents: open the repo directory; the agent picks up [`AGENTS.md`](AGENTS.md) and follows [`SKILL.md`](skills/cine-director/SKILL.md). Then describe the scene you want:
 
 ```text
-Use john-ai-video to write a 15s vertical prompt: outside a convenience store on a rainy night, a guy hands an iced-turned-hot Americano to a girl sheltering from the rain, subtle tension.
+Use cine-director to write a 15s vertical one-take: outside a convenience store on a rainy night, a guy hands an iced-turned-hot Americano to a girl sheltering from the rain, subtle tension.
 ```
 
 <details><summary>Repository layout</summary>
 
 ```text
-john-ai-video/
+cine-director/
 ├── AGENTS.md                        # Repo rules & hard directorial constraints
-├── prompts/                         # 22 archived original prompts + workflow notes
+├── prompts/                         # Original prompts from several creators
 │   ├── image/                       # 3-panel character sheets & 35mm film stills
 │   ├── video-director/              # Continuous blocking / long-take / MAGI-2 prompts
 │   ├── video-storyboard/            # Multi-shot / shot-reverse-shot / variety / schema
 │   ├── video-replication/           # @source+@subject video replication & state machines
 │   └── workflow-notes/              # Browser automation & model tiering notes
-└── skills/john-ai-video/            # Reusable prompt generation Skill
+└── skills/cine-director/            # Skill, name: cine-director
     ├── SKILL.md                     # 5-step routing & self-check workflow
     ├── references/                  # Methodology, 5 templates, negative & anti-leakage banks
     └── assets/                      # Upstream 3-panel character sheet template
@@ -102,7 +102,7 @@ Prompts are written in Chinese with English film-term anchors, which is what the
 | Canyon Proposal & Ram | Adventure Comedy · 24s 9:16 | Multi-character + text animal, contact-before-fall physics, exact prop text | [View](prompts/video-storyboard/03-canyon-proposal-ram.md) |
 | Outdoor Gesture Dance Swap | Replication · 11s 9:16 | Stripping 3-panel gray studio light, afternoon sun relighting | [View](prompts/video-replication/01-outdoor-gesture-dance.md) |
 
-See [prompts/README.md](prompts/README.md) for all 22 archived prompts and workflow notes.
+See [prompts/README.md](prompts/README.md) for all 23 archived prompts and the workflow note.
 
 ## How It Works
 
@@ -137,14 +137,15 @@ Prompts default to **MAGI-2** for everyday narrative and long-take work due to i
 ## Community
 
 - Maintainer: [@wquguru](https://github.com/wquguru)
-- Questions and new genres: [GitHub Issues](https://github.com/wquguru/john-ai-video/issues)
+- Questions and new genres: [GitHub Issues](https://github.com/wquguru/cine-director/issues)
 - Updates: X [@wquguru](https://x.com/wquguru)
 
 ## Acknowledgements
 
-- Original prompt system & directorial methodology by **John** (X [@johnAGI168](https://x.com/johnAGI168))
+- The six directing rules and the early archive: **John** (X [@johnAGI168](https://x.com/johnAGI168))
+- Also includes work by **Tao Agou** (X [@taoagou_X](https://x.com/taoagou_X)). A piece is credited in its file header.
 
 ## License
 
 - `skills/`, READMEs and repo scaffolding: [MIT](LICENSE)
-- The original prompts under `prompts/` remain the work of John ([@johnAGI168](https://x.com/johnAGI168)). They are archived for study and are not covered by the MIT license; contact the author for reuse or commercial use.
+- Original prompts under `prompts/` stay with their authors. They are archived for study and are not covered by the MIT license. Contact the author of a piece for reuse or commercial use. Unmarked early pieces belong to John ([@johnAGI168](https://x.com/johnAGI168)).

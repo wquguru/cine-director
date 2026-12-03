@@ -1,12 +1,12 @@
-<h1 align="center">john-ai-video</h1>
+<h1 align="center">Cine Director</h1>
 
-<p align="center">输入一句话创意，直接生成电影级、物理连贯的 AI 视频导演提示词与三格角色卡（提炼自 John @johnAGI168 实战体系，默认适配 MAGI-2）</p>
+<p align="center">输入一句话，得到一条可直接拍摄的电影级视频提示词和三格角色卡。默认一镜到底，默认适配 MAGI-2。</p>
 
 <p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a></p>
 
 <p align="center">
   <a href="#快速开始"><img src="https://img.shields.io/badge/Quick_Start-一条命令安装-E8552B?style=for-the-badge" alt="Quick Start" height="36"></a>
-  <a href="prompts/README.md"><img src="https://img.shields.io/badge/Prompts-22_套原始归档-15171C?style=for-the-badge" alt="Prompts Archive" height="36"></a>
+  <a href="prompts/README.md"><img src="https://img.shields.io/badge/Prompts-23_套原始归档-15171C?style=for-the-badge" alt="Prompts Archive" height="36"></a>
   <a href="https://x.com/wquguru"><img src="https://img.shields.io/badge/Follow-@wquguru-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow @wquguru on X" height="36"></a>
 </p>
 
@@ -20,35 +20,35 @@
 
 ## 为什么有用
 
-AI 视频翻车多半出在连续性：角色卡灰底和分栏边框进了正片、双人正反打越轴、风衣和包凭空出现或消失、第 0 秒人物静止发呆。这个仓库把 John（[@johnAGI168](https://x.com/johnAGI168)）的导演纪律收成一套可路由的 Skill，让 Agent 按同一套约束写出可直接投喂的提示词，而不是每次自由发挥一段摘要。
+AI 视频翻车多半出在连续性：角色卡灰底和分栏边框进了正片、双人正反打越轴、风衣和包凭空出现或消失、第 0 秒人物静止发呆。Cine Director 把多位创作者的实战提示词收成一套可路由的 Skill，让 Agent 按同一套导演纪律写出可直接投喂的提示词。默认走一镜到底，分镜、复刻和口播是分支。
 
 ## 快速开始
 
 把 Skill 装进 Claude Code（软链接，仓库更新后自动生效）：
 
 ```bash
-git clone git@github.com:wquguru/john-ai-video.git
-ln -s "$PWD/john-ai-video/skills/john-ai-video" ~/.claude/skills/john-ai-video
+git clone git@github.com:wquguru/cine-director.git
+ln -s "$PWD/cine-director/skills/cine-director" ~/.claude/skills/cine-director
 ```
 
-Codex / Antigravity 等其他 Agent：在本仓库目录里打开即可，Agent 会读取 [`AGENTS.md`](AGENTS.md) 并按 [`SKILL.md`](skills/john-ai-video/SKILL.md) 生成。然后说一句你的画面想法：
+Codex / Antigravity 等其他 Agent：在本仓库目录里打开即可，Agent 会读取 [`AGENTS.md`](AGENTS.md) 并按 [`SKILL.md`](skills/cine-director/SKILL.md) 生成。然后说一句你的画面想法：
 
 ```text
-用 john-ai-video 帮我写一条 15 秒竖屏提示词：下雨夜的便利店门口，男生把热美式递给躲雨的女生，眼神戏拉满。
+用 cine-director 帮我写一条 15 秒竖屏一镜到底：下雨夜的便利店门口，男生把热美式递给躲雨的女生，眼神戏拉满。
 ```
 
 <details><summary>仓库目录与手动使用方式</summary>
 
 ```text
-john-ai-video/
+cine-director/
 ├── AGENTS.md                        # 仓库协作规范与硬性导演纪律
-├── prompts/                         # John @johnAGI168 原始提示词归档（22 份 + 笔记）
+├── prompts/                         # 多位创作者的原始提示词归档
 │   ├── image/                       # 三格角色卡与 35mm 电影剧照
 │   ├── video-director/              # 连续调度 / 一镜到底 / MAGI-2 导演提示词
 │   ├── video-storyboard/            # 多镜头分镜 / 正反打 / 综艺 / Schema
 │   ├── video-replication/           # @source+@subject 参考视频复刻与状态机
 │   └── workflow-notes/              # 浏览器自动化复刻与模型分级笔记
-└── skills/john-ai-video/            # 可复用提示词生成 Skill
+└── skills/cine-director/            # Skill，name 为 cine-director
     ├── SKILL.md                     # 5 步路由与自检工作流
     ├── references/                  # 方法论、五大骨架模板、负面与防泄露词库
     └── assets/                      # 上游三格角色卡模板
@@ -105,11 +105,11 @@ PERFORMANCE ENGINE
 | 大峡谷求婚公羊反转 | 冒险喜剧 · 24s 9:16 | 多角色+纯文本动物、先命中后失衡、伞面英文拼写锁死 | [查看](prompts/video-storyboard/03-canyon-proposal-ram.md) |
 | 户外手势舞人物替换 | 视频复刻 · 11s 9:16 | 剥离三视图灰底平光、午后暖阳重打光、去抠图白边 | [查看](prompts/video-replication/01-outdoor-gesture-dance.md) |
 
-全部 22 份原始提示词与工作流笔记见 [prompts/README.md](prompts/README.md)。
+全部 23 份原始提示词与工作流笔记见 [prompts/README.md](prompts/README.md)。
 
 ## 原理
 
-`john-ai-video` 把零散的提示词写法工程化为一套 5 步闭环：
+Cine Director 把零散的提示词写法收成一套 5 步闭环：
 
 1. **需求解构**：从自然语言提取时长、画幅、角色、实际光源、音频/口型需求，缺省项按题材自动补全。
 2. **五选一架构路由**：自动匹配「连续调度 `DIRECTOR PROMPT`」「多镜头 `MAGI-2` 分镜」「`@source+@subject` 复刻状态机」「结构化 Schema」或「分屏角色展示」。
@@ -142,14 +142,15 @@ Skill 默认输出 **MAGI-2** 规格的提示词作为日常主力（性价比�
 ## 社区
 
 - 维护者：[@wquguru](https://github.com/wquguru)
-- 问题、想法、新题材：[GitHub Issues](https://github.com/wquguru/john-ai-video/issues)
+- 问题、想法、新题材：[GitHub Issues](https://github.com/wquguru/cine-director/issues)
 - 更新和后续案例：X [@wquguru](https://x.com/wquguru)
 
 ## 致谢
 
-- 原始提示词体系与导演方法论来源：**John**（X [@johnAGI168](https://x.com/johnAGI168)）
+- 六条导演纪律与早期归档：**John**（X [@johnAGI168](https://x.com/johnAGI168)）
+- 创作者还包括：**陶阿狗君**（X [@taoagou_X](https://x.com/taoagou_X)）。篇目以各提示词文件头部的作者字段为准。
 
 ## License
 
 - `skills/`、README 与仓库脚手架：[MIT](LICENSE)
-- `prompts/` 下的原始提示词版权归原作者 John（[@johnAGI168](https://x.com/johnAGI168)）所有，仅作学习与方法论研究归档，不在 MIT 授权范围内；转载或商用请联系原作者。
+- `prompts/` 下的原始提示词版权归各篇作者所有，仅作学习与方法论研究归档，不在 MIT 授权范围内；转载或商用请联系对应作者。未标注作者的早期篇目归 John（[@johnAGI168](https://x.com/johnAGI168)）。

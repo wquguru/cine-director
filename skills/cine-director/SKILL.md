@@ -1,9 +1,9 @@
 ---
-name: john-ai-video
-description: 基于 AI 视频创作者 John (@johnAGI168) 的导演方法论，将自然语言创意描述转化为默认适配 MAGI-2（兼顾 MiniMax-h3 轻量复刻与 Seedance 2.5 高难度兜底）的完整专业级视频提示词与上游角色卡提示词。
+name: cine-director
+description: 把自然语言创意写成可直接投喂的电影级视频导演提示词和三格角色卡。默认一镜到底，默认模型 MAGI-2；分镜、参考视频复刻和口播走同一套纪律。轻量复刻可用 MiniMax-h3，高难度场景用 Seedance 2.5。
 ---
 
-# John AI 视频导演提示词生成器
+# Cine Director
 
 本 Skill 将用户的自然语言描述（创意点子、剧情梗概、分镜需求、或参考视频复刻需求）转化为**完整、可执行、物理连贯、无 AI 味**的 AI 视频提示词。
 
@@ -11,12 +11,12 @@ description: 基于 AI 视频创作者 John (@johnAGI168) 的导演方法论，�
 
 ### 第 1 步：需求解构与缺省补全
 从用户描述中提取以下 6 项要素；用户未明确指定的，按对应题材的最优默认值自动补全（不要反问打断，除非核心剧情完全缺失）：
-1. **目标模式**：纯文生 / 图生叙事 / 参考视频复刻（人物替换/运镜复刻）/ 上游角色卡生成。
+1. **目标模式**：纯文生 / 图生叙事 / 参考视频复刻（人物替换/运镜复刻）/ 上游角色卡生成。**资产先行规则**：当需求强依赖高颜值、特定身材曲线或复杂穿搭（如纯欲、辣妹、擦边、高定变装）且用户未提供参考图时，不要硬用纯文生，必须主动输出**“① 单人定妆图 → ② 三格角色卡（[character-sheet-template.md](assets/character-sheet-template.md)）→ ③ `@图片1` 下游视频提示词”**完整三步流水线。
 2. **时长与画幅**：竖屏短剧/自拍/抖音复刻默认 `15–20s / 9:16`；电影叙事/综艺/日韩剧默认 `15–30s / 16:9`。
 3. **角色与资产**：有参考图则按 `@图片1`/`@图片2` 绑定并起中文代称；无参考图则用纯文本具体外貌/服饰锚定。
 4. **视觉基调与实际光源**：确定摄影机焦段（如 26mm 手机广角 / 35mm / 50mm / 85mm）、色调（60:30:10 法则）及场景内实际光源（杜绝“影棚补光/柔光箱”）。
 5. **音频与口型策略**：纯环境音+拟音 / 原创纯器乐配乐 / 精准时间戳对白（中/英/日/韩逐字 Lip-sync）/ 保留原视频音轨。
-6. **模型建议**（可选附注）：默认主力用 **MAGI-2**；轻量视频复刻可用 **MiniMax-h3（海螺）**；仅在密集多镜硬切、复杂流体/碰撞物理或高频多语种口型等高难度场景再切 **Seedance 2.5** 兜底。
+6. **模型建议**（可选附注）：默认主力用 **MAGI-2**；15s 单人英文/口播 UGC（`{image1}` + `{script}`）也可用 **Wan 3.0 Prime**；轻量视频复刻可用 **MiniMax-h3（海螺）**；仅在密集多镜硬切、复杂流体/碰撞物理或高频多语种口型等高难度场景再切 **Seedance 2.5** 兜底。
 
 ### 第 2 步：路由选择提示词架构
 
@@ -24,17 +24,19 @@ description: 基于 AI 视频创作者 John (@johnAGI168) 的导演方法论，�
 
 | 任务特征 | 选用模板 | 核心结构 |
 | --- | --- | --- |
-| 一镜到底、极少硬切（0–4次）、重微表情/自拍/心理张力 | **模板 A：连续调度导演提示词** (`DIRECTOR PROMPT`) | `GLOBAL CONTINUITY` + `CAMERA CONTINUITY` + `PERFORMANCE/ACTION ENGINE` + 时间段节拍 + `Performance/Environment/Camera/Constraints` + `Negative` |
-| 4–10 镜强叙事、正反打对话、喜剧反转、综艺挑战 | **模板 B：多镜头分镜叙事** (`MAGI-2` / `SEEDANCE 2.5`) | `SUBJECT` + `ENVIRONMENT/空间轴线` + `AUDIO` + `SHOT 1..N`（7要素）+ `NEGATIVE` |
+| 一镜到底、极少硬切（0–4次）、重微表情/自拍/心理张力、**颜值身材展示+结尾反差搞怪** | **模板 A：连续调度导演提示词** (`DIRECTOR PROMPT`) | `GLOBAL CONTINUITY` + `CAMERA CONTINUITY` + `PERFORMANCE/ACTION ENGINE` + 时间段节拍 + `Performance/Environment/Camera/Constraints` + `Negative` |
+| 4–10 镜强叙事、正反打对话、多场景剧情反转、综艺挑战 | **模板 B：多镜头分镜叙事** (`MAGI-2` / `SEEDANCE 2.5`) | `SUBJECT` + `ENVIRONMENT/空间轴线` + `AUDIO` + `SHOT 1..N`（7要素）+ `NEGATIVE` |
 | 有 `@视频1` / `@source` 参考视频，需替换人物或防残留 | **模板 C：参考视频复刻与状态机** | `@source` 保留/剥离 + `@subject` 忽略灰底平光 + **环境重打光** + **排他性防残留** + **Prop/Action 状态机** |
 | 纯文生视频、工业级实体与声效 ID 严格绑定 | **模板 D：结构化 Schema 版** | `# global_caption` + `# reference_bank` + `# shot_timeline` + `# audio_event_timeline` |
 | 需要先生成统一三视图角色设定图作为上游资产 | **上游资产模板** | 见 [assets/character-sheet-template.md](assets/character-sheet-template.md)（左无头正面+中背面+右特写，18% 中灰无影） |
+| 15s 单人固定机位口播 / 博主分享 / 有完整台词 (`{script}`) | **模板 F：UGC 口播自拍体** (`MAGI-2` / `Wan 3.0 Prime`) | `{image1}` 锁定 + `SCENE & BACKGROUND`（手持耳机麦）+ `PERFORMANCE`（微表情/手势）+ `EXACT SCRIPT` + `STRICT REQUIREMENTS` |
+| 时尚 OOTD / 平面设计（色卡/登机牌/镜面/UI指针）卡点变装 | **模板 G：平面交互卡点变装体** (`MAGI-2` / `Seedance 2.5`) | `@图片1..N` 多造型锚定 + `平面交互设计层` + `鼓点/SFX时间表` + 零帧动作触发换装（响指/自转/遮挡） |
 
 *(若为双画面分屏角色展示，可在模板 B 基础上使用左右分屏脚本格式，详见 [references/templates.md](references/templates.md)。)*
 
-### 第 3 步：注入 John 核心方法论
+### 第 3 步：注入导演纪律
 
-编写提示词时必须落地以下 6 项核心技法（原理详解见 [references/methodology.md](references/methodology.md)）：
+以下 6 条来自 John（`@johnAGI168`），全库共用。原理详解见 [references/methodology.md](references/methodology.md)。其他创作者的结构（例如口播体的逐字文案）写在对应模板里，不并进这 6 条：
 1. **`@图片N` 单次声明原则**：`@图片1`、`@图片2` 仅在开头的 `Reference` 或 `SUBJECT` 区声明并绑定中文名（如 `【女主】`、`程远`），正文与负面约束**一律使用中文名字指代**，严禁再次出现 `@图片`（仅模板 C 的 `@source`/`@subject` 例外）。
 2. **开场即在动**：第 `0.0s` 人物必须已在呼吸、行走、视线锁定或动作中，严禁静止发呆开场。
 3. **空间轴线死锁**：双人戏必须在全局写死左右站位与朝向（如“女主在画左面朝画右，男主在画右面朝画左”），确保正反打视线对齐、绝不越轴。
@@ -58,3 +60,4 @@ description: 基于 AI 视频创作者 John (@johnAGI168) 的导演方法论，�
 - [ ] 中英关键摄影/调度术语规范混排，可直接复制进视频生成平台使用。
 
 **输出格式要求**：直接输出一个完整、干净、可直接复制使用的代码块（`text`），并在代码块外仅附简短的**导演意图摘要 / 推荐模型**（2–4 行即可，不啰嗦）。
+- **模板 G 边界提示（必附）**：当路由到 **模板 G（平面交互 / UI / 3DGS 卡点变装）** 时，需在摘要中明确告知用户：本仓库主打**“单段一镜到底 AI 直出”**，该提示词可直出约 **60%–70%** 的氛围与卡点变装；若需 **100% 还原**锐利印刷文字（潘通色卡/登机牌）、iOS/聊天框 UI 交互与 3DGS 空间穿行，需走 **“AI 出多套白底动态短片 + 3DGS/实景素材 + AE/剪映叠矢量 UI/文字 + 鼓点 SFX 精剪”** 后期合成管线（本 Skill 暂未覆盖 3DGS 与 AE 后期工程）。
