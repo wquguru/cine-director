@@ -70,9 +70,9 @@ Negative:
 
 ---
 
-## 模板 B：多镜头分镜叙事提示词 (`MAGI-2` / `SEEDANCE 2.5` Storyboard)
+## 模板 B：多镜头分镜叙事提示词 (`MAGI-2` Storyboard)
 
-> **适用场景**：4–10 镜强叙事、正反打对话、喜剧反转、综艺挑战、多场景/多机位调度（默认头部写 `MAGI-2`，高难度复杂物理/多语种对白可按需换为 `SEEDANCE 2.5`）。
+> **适用场景**：4–10 镜强叙事、正反打对话、喜剧反转、综艺挑战（含画外解说）、多场景/多机位调度（默认头部写 `MAGI-2`；若需画外解说/精细动作对齐，可在 `SHOT` 的 `Action` 与 `AUDIO` 中内嵌子时间戳如 `0.0s–0.8s`）。仅当用户明确指定时才换为 `SEEDANCE 2.5`。
 
 ```text
 MAGI-2 / <片名与类型>导演提示词
@@ -293,7 +293,7 @@ Prioritize natural expressiveness, spontaneous gestures, realistic facial moveme
 
 ---
 
-## 模板 G：时尚 OOTD / 平面 UI 交互卡点变装体 (`MAGI-2` / `Seedance 2.5`)
+## 模板 G：时尚 OOTD / 平面 UI 交互卡点变装体 (`MAGI-2`)
 
 > **适用场景**：10–25 秒时尚 Lookbook、虚拟试衣、潘通色卡 / 登机牌相框 / 试衣镜 / 手机 UI 鼠标指针交互、强鼓点卡点变装大片（真人实拍立体感 × 平面设计视觉层）。
 > **换装数量与文字控装**：默认按 **8 套**高反差快节奏变装设计（除非用户明确只要 2–4 套）；用 `@图片1` 锁定基准身份（可选 `@图片2` 锚定收尾高定造型），其余造型通过高对比色彩、材质与剪裁文字描述精确控制，按 `120–135 BPM` 每拍零帧硬切（若平台单段时长受限，则拆成多段各 4 套接力生成后拼接）。
@@ -372,7 +372,7 @@ NEGATIVE:
 > **适用场景**：定格黏土/羊毛毡微缩动画、韦斯·安德森式微缩模型、或 2D 手绘赛璐珞角色与实拍真人同框交互（本模板**覆盖**第 1 组通用写实词库中的“禁动漫渲染/禁塑料”限制）。
 
 ```text
-SEEDANCE 2.5 / <定格黏土 / 羊毛毡 / 2D×实拍混搭>导演提示词
+MAGI-2 / <定格黏土 / 羊毛毡 / 2D×实拍混搭>导演提示词
 Duration：<10–20>秒
 Aspect ratio：<16:9 或 9:16>
 Reference:（如有）@图片1＝<真人或2D角色中文名>，@图片2＝<搭档角色中文名>；以下正文一律用中文名。
@@ -452,14 +452,26 @@ NEGATIVE:
 3. 鼓点节拍表（BPM Beat Sheet）：按用户要的 BPM 列出每次硬切落在哪一拍。
 ```
 
+### 实操脚手架：`magi-2` 5s 多段接力与 `ffmpeg` 无损拼接
+1. **抽取末帧**：`ffmpeg -y -sseof -0.1 -i clipN.mp4 -frames:v 1 -q:v 2 clipN_last.png`
+2. **上传并提交接力段**：三步上传末帧拿 `asset_id` 后，`magi-2` 的 `images` **不可混传 `first_frame` 与 `reference`**（会报 `400 invalid_request`）；接力段单传 `[{"asset_id": "<clipN_last_id>", "role": "first_frame"}]` 即可锁住角色与当下穿搭。
+3. **无损拼接**：同参数片段写入 `concat_list.txt`（每行 `file 'clipN.mp4'`），执行 `ffmpeg -y -f concat -safe 0 -i concat_list.txt -c copy final.mp4`。
+
 ---
 
-## 附录：OpenDesign Cloud API (`magi-2`) 调用速查
+## 附录：OpenDesign Cloud API (`magi-2` & `GPT Image`) 调用速查
 
-- **模型能力自检**：`GET https://amr-link.open-design.ai/api/v1/media/models`（实测 `magi-2`：`max_input_images: 5`、`resolution: "1080p"`、`ratios: ["16:9","4:3","1:1","3:4","9:16","21:9"]`、`durations: [4, 5]`）。
+- **模型能力自检**：`GET https://amr-link.open-design.ai/api/v1/media/models`
+  - **生图模型**：`gpt-image-2`（`1K`/`2K`，最多 5 张参考图，`$0.0091–$0.222/张`）、`gpt-image-2.6-flare`（快速低价，最多 16 张参考图，`$0.0087–$0.046/张`，不传比例默认 `1:1`）、`gpt-image-2.6-sunburst`（高保真，同价位）。
+  - **视频模型**：`magi-2`（`max_input_images: 5`、`resolution: "1080p"`、`ratios: ["16:9","4:3","1:1","3:4","9:16","21:9"]`、`durations: [4, 5]`，`$0.048–$0.052/s`）。
 - **参考图上传（三步拿 `asset_id`）**：
   1. `POST /api/v1/media/uploads`（`{"mime_type":"image/png","size_bytes":...}`，带 `Idempotency-Key`）→ 返回 `asset_id` 与 `upload_url`；
   2. `PUT <upload_url>`（仅传 `Content-Type` 与文件二进制，不带 `Authorization`）；
   3. `POST /api/v1/media/uploads/{asset_id}/commit`（空 JSON `{}`，带 `Idempotency-Key`）。
-- **提交任务**：`POST /api/v1/media/videos/tasks`（带 `Authorization: Bearer ${OPENDESIGN_API_KEY}` 与 `Idempotency-Key`），`images` 数组传入 `{"asset_id": "...", "role": "reference" | "first_frame"}`，返回 `202` 与 `task_id`。
-- **轮询与下载**：轮询 `GET /api/v1/media/videos/tasks/{task_id}` 至 `status == "succeeded"`，随后 `GET /api/v1/media/videos/tasks/{task_id}/content` 下载视频。
+- **生图 / 图生图任务（`GPT Image`）**：
+  - **文生图**：`POST /api/v1/media/images/generations`（传 `model`、`prompt`、`quality`，可选 `aspect_ratio`、`resolution`），返回 `202` 与 `task_id`。
+  - **图生图 / 三格角色卡**：`POST /api/v1/media/images/edits`，`images` 字段**必须为字符串数组** `["<asset_id>"]`（传对象会报 `400`）。
+  - **轮询与下载**：轮询 `GET /api/v1/media/images/tasks/{task_id}` 至 `status == "succeeded"`，直接从 `assets[0].url` 下载（生图无 `/content` 端点，请求 `/content` 会 `404`）。
+- **视频任务（`magi-2`）**：
+  - **提交任务**：`POST /api/v1/media/videos/tasks`（带 `Authorization: Bearer ${OPENDESIGN_API_KEY}` 与 `Idempotency-Key`），`images` 数组传入 `{"asset_id": "...", "role": "reference" | "first_frame"}`（**注意：`first_frame` 与 `reference` 不可混传**），返回 `202` 与 `task_id`。
+  - **轮询与下载**：轮询 `GET /api/v1/media/videos/tasks/{task_id}` 至 `status == "succeeded"`（单段排队通常 6–10 分钟，轮询需带瞬断重试），随后 `GET /api/v1/media/videos/tasks/{task_id}/content` 下载视频。
