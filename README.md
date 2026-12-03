@@ -1,18 +1,19 @@
 <h1 align="center">Cine Director</h1>
 
-<p align="center">输入一句话，得到一条可直接拍摄的电影级视频提示词和三格角色卡。默认一镜到底，默认适配 MAGI-2。</p>
+<p align="center">一句想法，直接出片：定妆照、三格角色卡和防穿帮的电影级视频提示词。默认一镜到底，适配 MAGI-2 / Seedance 2.5 / MiniMax-h3。</p>
 
 <p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="#快速开始"><img src="https://img.shields.io/badge/Quick_Start-一条命令安装-E8552B?style=for-the-badge" alt="Quick Start" height="36"></a>
-  <a href="prompts/README.md"><img src="https://img.shields.io/badge/Prompts-23_套原始归档-15171C?style=for-the-badge" alt="Prompts Archive" height="36"></a>
+  <a href="#快速开始"><img src="https://img.shields.io/badge/Quick_Start-一句话安装-E8552B?style=for-the-badge" alt="Quick Start" height="36"></a>
+  <a href="prompts/README.md"><img src="https://img.shields.io/badge/Prompts-25_套实战归档-15171C?style=for-the-badge" alt="Prompts Archive" height="36"></a>
   <a href="https://x.com/wquguru"><img src="https://img.shields.io/badge/Follow-@wquguru-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow @wquguru on X" height="36"></a>
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Skill-11_套导演骨架-6E40C9?style=flat-square" alt="11 Prompt Templates">
   <img src="https://img.shields.io/badge/Default_Model-MAGI--2-blue?style=flat-square" alt="MAGI-2">
-  <img src="https://img.shields.io/badge/Compatible-MiniMax--h3%20%7C%20Seedance_2.5-lightgrey?style=flat-square" alt="Compatible Models">
+  <img src="https://img.shields.io/badge/Compatible-Seedance_2.5%20%7C%20MiniMax--h3%20%7C%20Wan_3.0-lightgrey?style=flat-square" alt="Compatible Models">
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License">
 </p>
 
@@ -22,57 +23,100 @@
   <img src="docs/demo.gif" width="792" alt="三条 MAGI-2 竖屏成片：雨夜贩卖机前的酒红丝绒长裙女生、霓虹练舞室里甩发起跳的黑色吊带短裙女生、粉色蕾丝裙女生鼓腮斗鸡眼破功">
 </p>
 
-<p align="center"><sub>一句话描述 → cine-director 写定妆照、三格角色卡和视频提示词 → MAGI-2 出片。中间这条「霓虹练舞室」是当前默认管线（GPT Image 定妆 + 角色卡）的成片<br>三条的完整提示词：<a href="docs/cases/vending-machine.md">贩卖机</a> · <a href="docs/cases/neon-dance-studio.md">霓虹练舞室</a> · <a href="docs/cases/cross-eyed-gag.md">斗鸡眼</a></sub></p>
+<p align="center"><sub>一句话描述 → cine-director 自动写定妆照、三格角色卡和视频提示词 → MAGI-2 直出。中间「霓虹练舞室」为当前默认管线（GPT Image 定妆 + 角色卡）成片<br>三条完整提示词：<a href="docs/cases/vending-machine.md">贩卖机</a> · <a href="docs/cases/neon-dance-studio.md">霓虹练舞室</a> · <a href="docs/cases/cross-eyed-gag.md">斗鸡眼</a></sub></p>
 
 ## 成片
 
-下面所有图和视频都由本仓库 Skill 写的提示词直接生成：静帧用 nano-banana-2 / gpt-image-2.6，视频用 MAGI-2 参考生视频（2026-12-02 至 12-03）。
+下面所有图和视频都由本仓库 Skill 生成的提示词直出：静帧用 `nano-banana-2` / `gpt-image-2.6`，视频用 `MAGI-2` 参考生视频（2026-12-02 至 12-03）。
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/gifs/corn-twist.gif"><br><b>擦边反转啃玉米</b> · 15s 9:16<br>性感开场，11.4 秒抄起玉米怼脸啃，破功<br><a href="docs/cases/corn-twist.md">提示词</a></td>
+<td width="50%" valign="top"><img src="docs/gifs/corn-twist.gif"><br><b>擦边反转啃玉米</b> · 15s 9:16<br>氛围感开场，11.4 秒抄起玉米怼脸啃，一秒破功<br><a href="docs/cases/corn-twist.md">提示词</a></td>
 <td width="50%" valign="top"><img src="docs/gifs/dessert-shop.gif"><br><b>甜品店卡点转场</b> · 16s 9:16<br>街边甜品店门口，双马尾卡点比心<br><a href="docs/cases/dessert-shop.md">提示词</a></td>
 </tr>
 </table>
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/gifs/rainy-night-towel.gif"><br><b>雨夜擦发</b> · 18s 16:9<br>双人，左右轴线锁死，毛巾持握状态跨全片<br><a href="docs/cases/rainy-night-towel.md">提示词</a></td>
-<td width="50%" valign="top"><img src="docs/gifs/yellowstone-sunset.gif"><br><b>黄石山顶夕阳</b> · 18s 16:9<br>同一对角色换景，逆光与风吹发丝<br><a href="docs/cases/yellowstone-sunset.md">提示词</a></td>
+<td width="50%" valign="top"><img src="docs/gifs/rainy-night-towel.gif"><br><b>雨夜擦发</b> · 18s 16:9<br>双人戏，左右轴线锁死，毛巾持握状态全程不断线<br><a href="docs/cases/rainy-night-towel.md">提示词</a></td>
+<td width="50%" valign="top"><img src="docs/gifs/yellowstone-sunset.gif"><br><b>黄石山顶夕阳</b> · 18s 16:9<br>同一对角色换景，逆光与风吹发丝自然连贯<br><a href="docs/cases/yellowstone-sunset.md">提示词</a></td>
 </tr>
 </table>
 
-每个案例都列出了定妆照、三格角色卡到视频的全部提示词原文，索引见 [docs/cases](docs/cases/README.md)。
+每个案例都公开了从定妆照、三格角色卡到视频提示词的全文，索引见 [docs/cases](docs/cases/README.md)。
 
-### GPT Image 对比 nano banana：同一条提示词
+### 实测对比：同一条提示词，GPT Image vs nano banana
 
 ![同一提示词下 nano-banana-2 与 gpt-image-2.6 的对比](docs/compare/gpt-vs-nano.jpg)
 
-每组左右两张的提示词逐字相同，各出 1 张；图中是 13 组定妆照里的 6 组。13 组里 gpt-image-2.6 都更亮、更锐，缎面、蕾丝、绑带这些服装细节和身材曲线都按提示词画足了，人物也更显年轻；nano-banana-2 更像随手实拍，服装细节和身材都往保守方向走。所以 [`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e) 起，静帧和三格角色卡默认用 GPT Image。
+每组左右两张的提示词逐字相同，各出 1 张（展示 13 组定妆照里的 6 组）。13 组里 `gpt-image-2.6` 整体更亮更锐，缎面、蕾丝、绑带这些服装细节和身材曲线都画足了，人物也更显年轻；`nano-banana-2` 更像随手实拍，服装细节和身材表现偏保守。所以自 [`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e) 起，定妆照和三格角色卡默认切到 **GPT Image**。
 
-三格角色卡对比更干净：同一条提示词、同一张参考定妆照，只换模型（共 11 组，图中 2 组）。左为 nano-banana-2，右为 gpt-image-2.6：
+三格角色卡的对比更直观：同一条提示词、同一张参考定妆照，只换生图模型（共 11 组，图中展示 2 组；左为 `nano-banana-2`，右为 `gpt-image-2.6`）：
 
 ![三格角色卡：nano-banana-2 与 gpt-image-2.6](docs/compare/character-sheets.jpg)
 
-### 每次提交，出图都在变
+### 每次改 Skill，出片都在肉眼变好
 
 ![按 commit 分批的生成结果时间线](docs/timeline.jpg)
 
-同一个画布、约 14 小时、9 次提交：每改一次 Skill 就接着出一批。v0 的人物偏成熟、带凭空加的痣；[`64ad609`](https://github.com/wquguru/cine-director/commit/64ad609) 默认年轻东亚主角、不再乱加痣；[`9c3fe02`](https://github.com/wquguru/cine-director/commit/9c3fe02) 去掉把人拍老的负面词；[`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e) 换 GPT Image、主角改为脸和身材优先的构图。每批题材不同，这里是时间线，不是同题对比；批次按生成时间落在哪两次提交之间划分。
+同一个画布、约 14 小时、9 次提交，每改一版 Skill 就接着出一批。最早的版本人物偏成熟、还会凭空加痣；[`64ad609`](https://github.com/wquguru/cine-director/commit/64ad609) 默认年轻东亚主角、不再乱加脸部标记；[`9c3fe02`](https://github.com/wquguru/cine-director/commit/9c3fe02) 删掉了把人拍老的负面词；[`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e) 换上 GPT Image，改为脸和身材优先的构图。（每批题材不同，这里是迭代时间线，批次按生成时间落在哪两次提交之间划分。）
 
-## 为什么有用
+## 为什么做这个
 
-AI 视频翻车多半出在连续性：角色卡灰底和分栏边框进了正片、双人正反打越轴、风衣和包凭空出现或消失、第 0 秒人物静止发呆。Cine Director 把多位创作者的实战提示词收成一套可路由的 Skill，让 Agent 按同一套导演纪律写出可直接投喂的提示词。默认走一镜到底，分镜、复刻和口播是分支。
+写 AI 视频提示词最头疼的往往不是词藻不够华丽，而是一跑就穿帮：
+
+- 三格角色卡的 18% 灰底和白线边框直接糊进正片；
+- 双人正反打切着切着，左右站位和视线全反了；
+- 原图里的风衣、手提包在下一秒凭空出现或消失；
+- 第 0 秒人物站着发呆半天不动，或者台词还没说完对面已经跟着动嘴。
+
+**Cine Director** 把一线创作者实战验证过的 25 套提示词和 6 条硬性导演纪律，做成了一个可以直接装进 Claude Code / Codex / Antigravity 的 Agent Skill。你只需要说一句想法（或者扔给它一张图、一条参考视频），它就按片场导演的思路帮你补全焦段、实际光源、空间轴线、物理因果和口型时间戳，直接吐出一份能复制进生成平台开拍的提示词。
+
+## Skill 核心能力
+
+`cine-director` 不只是一个提示词模板库，它是一套完整的**导演工作流引擎**：
+
+### 1. 自动工作流与资产流水线
+- **关键分叉先确认，其余全自动补全**：遇到猜错就得整份重写的分歧（有没有参考图、一镜到底还是多镜、台词谁来写），只问一轮最多 3 道选择题；时长、画幅、60:30:10 色彩、焦段和光源全部按题材最优默认值自动补全。
+- **资产先行三步走**：碰到强依赖颜值、身材曲线或复杂穿搭的题材（纯欲、辣妹、高定变装等）且你没给参考图时，不硬用纯文生硬凑，直接按顺序给你出齐：**① 单人定妆照（默认 GPT Image）→ ② 18% 灰底三格角色卡 → ③ `@图片1` 下游视频提示词**，从源头锁死脸和衣服。
+- **跨模板通用插件**：自带 **3–5 人圆桌群像矩阵**、**科幻特效实际光源化**、**动物/非人第一视角**三组通用规则，可随时叠加到任意镜头骨架里。
+
+### 2. 覆盖 11 种拍摄场景（模板 A–K）
+
+| 模板 | 适用场景 | 交付内容 |
+|---|---|---|
+| **A · 连续调度一镜到底** | 剧情微表情、自拍 POV、颜值展示+结尾反转 | `DIRECTOR PROMPT`，含斯坦尼动机引擎与时间段节拍 |
+| **B · 多镜头分镜叙事** | 4–10 镜强叙事、正反打对话、综艺挑战、喜剧反转 | 逐镜 `SHOT 1..N`（7 要素）+ 0.1s 级对白位置 |
+| **C · 参考视频复刻与换人** | 把舞蹈、手势、运镜参考视频换成自己的角色 | `@source` + `@subject` 状态机、环境重打光、防原图残留 |
+| **D · 纯文生结构化 Schema** | 工业级纯文生视频、多实体与声效 ID 严格绑定 | `# global_caption` + `# reference_bank` + `# shot_timeline` |
+| **E · 左右分屏角色展示** | 同框展示角色正脸口型与全身穿搭转身细节 | 左右分屏脚本（左连续说话 / 右全身动态硬切） |
+| **F · UGC 博主口播自拍** | 15s 单人固定机位、有线耳机麦、完整口播台词 | 适配 `MAGI-2` / `Wan 3.0 Prime` 的逐字防加词口播脚本 |
+| **G · 平面交互卡点变装** | 时尚 OOTD、色卡/登机牌/UI 指针触发零帧换装 | 多造型锚定 + 鼓点 SFX 时间表 + 遮挡/响指换装触发 |
+| **H · 伪纪录片与监控视角** | CCTV 监控、执法记录仪、行车记录仪悬疑片段 | 鱼眼畸变 + CMOS 果冻 + 低照度噪点 + 单声道底噪 |
+| **I · 风格化材质与混搭** | 定格黏土、羊毛毡微缩、2D 手绘赛璐珞 × 实拍 | 独立材质物理 + 12fps 抽帧 + 实拍共享光源与接触阴影 |
+| **J · 商业高速与微距 ASMR** | 1000fps 高速摄影、流体张力、穿孔穿梭、微观拟音 | `Speed Ramp` 时间曲线 + `Match-Move` + 微观 ASMR 声效 |
+| **K · 多段接力与后期拆镜** | 超过 30 秒的长片串联，或高还原度后期合成规划 | Clip N 结束状态快照账本 / 白底拆镜清单 + UI 安全区 |
+
+### 3. 六条导演铁律 + 12 组防翻车词库
+- **`@图片N` 只声明一次**：仅在开头绑定角色中文名，正文和负面约束一律用中文名指代，防止编号泄露进画面。
+- **第 0.0 秒开场即在动**：开镜瞬间人物已在呼吸、行走或视线交互，严禁站桩发呆开场。
+- **左右轴线死锁**：双人戏在全局写死谁在画左、谁在画右、面朝哪边，正反打绝不越轴。
+- **剥离角色卡灰底平光**：引用三视图时自动声明忽略分栏、白框、18% 灰底与棚拍平光，按目标场景实际光源重新打光。
+- **道具与服装状态机**：手机换手、摘戴眼镜、睡衣变礼服全程交代清楚过渡，不凭空出现或消失。
+- **12 组精准负面词库**：按题材自动挂上防 CG 塑料肌、防原图包包/外套泄露、防多指穿模、防听者跟着动嘴、防把年轻脸拍老等禁用词。
+
+### 4. 翻车急救（Prompt Debugger）
+视频已经生成了但某一秒崩了？不用推倒重来。把翻车提示词发给它并说明哪里不对（比如抠图白边、抢词、越轴、换脸、道具穿模），Skill 会对照第 12 组诊断映射表，只动出问题的那几行，做**最小化外科手术式改写**。
 
 ## 快速开始
 
-对 Claude Code / Codex 说一句：
+直接对 Claude Code / Codex 说一句：
 
 ```text
 安装 https://github.com/wquguru/cine-director 里的 cine-director skill，然后帮我写一条 15 秒竖屏一镜到底：下雨夜的便利店门口，男生把热美式递给躲雨的女生，眼神戏拉满。
 ```
 
-<details><summary>手动安装</summary>
+<details><summary>手动安装与其他 Agent</summary>
 
 Claude Code（软链接，`git pull` 后自动生效）：
 
@@ -81,7 +125,7 @@ git clone https://github.com/wquguru/cine-director.git
 ln -s "$PWD/cine-director/skills/cine-director" ~/.claude/skills/cine-director
 ```
 
-Codex / Antigravity 等其他 Agent：在本仓库目录里打开即可，Agent 会读取 [`AGENTS.md`](AGENTS.md) 并按 [`SKILL.md`](skills/cine-director/SKILL.md) 生成。
+Codex / Antigravity 等其他 Agent：直接在本仓库目录里打开，Agent 会读取 [`AGENTS.md`](AGENTS.md) 并按 [`SKILL.md`](skills/cine-director/SKILL.md) 执行。
 
 </details>
 
@@ -90,25 +134,23 @@ Codex / Antigravity 等其他 Agent：在本仓库目录里打开即可，Agent 
 ```text
 cine-director/
 ├── AGENTS.md                        # 仓库协作规范与硬性导演纪律
-├── prompts/                         # 多位创作者的原始提示词归档
+├── prompts/                         # 25 套原始提示词与工作流笔记归档
 │   ├── image/                       # 三格角色卡与 35mm 电影剧照
-│   ├── video-director/              # 连续调度 / 一镜到底 / MAGI-2 导演提示词
+│   ├── video-director/              # 连续调度 / 一镜到底 / 口播提示词
 │   ├── video-storyboard/            # 多镜头分镜 / 正反打 / 综艺 / Schema
 │   ├── video-replication/           # @source+@subject 参考视频复刻与状态机
 │   └── workflow-notes/              # 浏览器自动化复刻与模型分级笔记
-└── skills/cine-director/            # Skill，name 为 cine-director
-    ├── SKILL.md                     # 5 步路由与自检工作流
-    ├── references/                  # 方法论、五大骨架模板、负面与防泄露词库
-    └── assets/                      # 上游三格角色卡模板
+└── skills/cine-director/            # 可安装 Skill（name: cine-director）
+    ├── SKILL.md                     # 5 步路由、分叉提问与自检工作流
+    ├── references/
+    │   ├── methodology.md           # 六条核心导演纪律拆解
+    │   ├── templates.md             # 模板 A–K 完整骨架
+    │   └── anti-patterns-and-constraints.md  # 12 组负面词库、跨模板插件与翻车诊断表
+    └── assets/
+        └── character-sheet-template.md       # 18% 中灰无影三格角色卡模板
 ```
 
 </details>
-
-你会得到：
-
-- **上游角色资产提示词**：自带 18% 中灰无影三格角色卡模板（正面无头人台 + 背面全身 + 齐胸特写），从源头防跨镜头换脸。
-- **可直接投喂的完整导演提示词**：自动补全时长、画幅、焦段、60:30:10 色彩、实际光源、空间轴线、物理因果与亚秒级口型时间戳。
-- **对应题材的负面与防泄露词库**：直接剥离角色卡灰底平光，封堵风衣/包包等原图道具泄露、多指穿模和静止发呆开场。
 
 <details><summary>输出长什么样（节选自归档原文「深夜咖啡馆登机牌对峙」）</summary>
 
@@ -134,16 +176,6 @@ PERFORMANCE ENGINE
 
 </details>
 
-## 它能做什么
-
-| 场景 | 例子 | 得到什么 |
-|---|---|---|
-| 连续一镜到底 / 微表情剧情 | 深夜咖啡馆推登机牌对峙、夜间步道边走边聊 | `MAGI-2 DIRECTOR PROMPT`，含斯坦尼动机引擎与逐字口型同步 |
-| 多镜头反转 / 综艺喜剧 | 大峡谷求婚公羊顶飞、水上人形墙落水 | 5–10 镜分镜脚本，锁死左右轴线、物理接触因果与流体细节 |
-| 参考视频复刻 / 人物替换 | 把户外手势舞或双人舞白模换成自己的角色卡 | `@source` + `@subject` 复刻模板，自动注入环境重打光与接触阴影 |
-| 手机自拍 / 微缩创意大片 | 前置单手自拍 POV、珍珠盲盒微缩真人开箱变装 | 反稳定器真实手持晃动参数，或跨镜头服装切换状态机 |
-| 纯文生视频工业级管线 | 30 秒风暴灯塔断电重启全流程 | `# global_caption` + `# reference_bank` + `# shot_timeline` 结构化 Schema |
-
 ## 精选原始归档案例
 
 | 案例 | 类型 / 规格 | 核心技法 | 原文 |
@@ -153,31 +185,30 @@ PERFORMANCE ENGINE
 | 大峡谷求婚公羊反转 | 冒险喜剧 · 24s 9:16 | 多角色+纯文本动物、先命中后失衡、伞面英文拼写锁死 | [查看](prompts/video-storyboard/03-canyon-proposal-ram.md) |
 | 户外手势舞人物替换 | 视频复刻 · 11s 9:16 | 剥离三视图灰底平光、午后暖阳重打光、去抠图白边 | [查看](prompts/video-replication/01-outdoor-gesture-dance.md) |
 
-全部 23 份原始提示词与工作流笔记见 [prompts/README.md](prompts/README.md)。
-
-## 原理
-
-Cine Director 把零散的提示词写法收成一套 5 步闭环：
-
-1. **需求解构**：从自然语言提取时长、画幅、角色、实际光源、音频/口型需求，缺省项按题材自动补全。
-2. **五选一架构路由**：自动匹配「连续调度 `DIRECTOR PROMPT`」「多镜头 `MAGI-2` 分镜」「`@source+@subject` 复刻状态机」「结构化 Schema」或「分屏角色展示」。
-3. **空间与物理锁定**：`@图片N` 只在开头声明一次，正文纯中文名指代；写死左右轴线、开场 0.0s 已在运动、先触发后反应、道具持握状态机闭环。
-4. **重打光与去 CG 化**：显式忽略角色卡 18% 灰底与棚拍平光，按目标场景光源生成皮肤次表面散射、35mm 颗粒与接触阴影。
-5. **负面词库匹配与自检**：按题材挂载防漂移、防道具泄露、防越轴、防口型错位词库后输出。
+全部 25 份原始提示词与 1 份工作流笔记见 [prompts/README.md](prompts/README.md)。
 
 ## 常见问题
 
 <details>
 <summary>和直接让大模型自由写视频提示词有什么区别？</summary>
 
-直接让模型自由发挥胜在速度快、写法灵活；这套 Skill 专门解决 AI 视频生成里最容易翻车的连续性问题：比如参考图三视图的灰底和边框被带进正片、双人正反打越轴、原图里的风衣/包包泄露进新场景、人物第 0 秒静止发呆、台词还没说完就张嘴或听话者跟着动嘴。
+平时自己让大模型自由写，胜在随手一问就能出字；但到了真正进视频模型出片时，最容易在连续性上翻车：参考图三视图的灰底和白框被带进正片、双人正反打越轴、原图里的风衣和包泄露进新场景、第 0 秒人站着发呆、或者台词还没说完对面就已经在跟着动嘴。Cine Director 把这些片场踩坑经验全部做成了硬性检查项，生成前先路由骨架、生成后过一遍自检清单。
 
 </details>
 
 <details>
-<summary>默认用哪个视频模型？成本怎么控制？</summary>
+<summary>默认用哪个模型？成本和效果怎么选？</summary>
 
-Skill 默认输出 **MAGI-2** 规格的提示词作为日常主力（性价比高，能吃透 `PERFORMANCE ENGINE` 和精细微表情）。如果是简单的参考视频人物替换，可以用 **MiniMax-h3（海螺）** 跑量；遇到密集多镜头硬切、复杂流体/碰撞物理或高频多语种口型时，再把头部标签切到 **Seedance 2.5** 兜底。
+- **静帧与三格角色卡**：默认用 **GPT Image**（实测同提示词下比 nano banana 更锐、服装细节和年轻感更稳）。
+- **视频主力**：默认输出 **MAGI-2** 规格，性价比高，能吃透 `PERFORMANCE ENGINE` 和微表情；15s 单人英文/口播 UGC 也支持 **Wan 3.0 Prime**。
+- **跑量与高难度兜底**：简单的参考视频换人可以用 **MiniMax-h3（海螺）** 跑量；遇到密集多镜头硬切、复杂流体/碰撞物理或高频多语种口型时，再把头部标签切到 **Seedance 2.5**。
+
+</details>
+
+<details>
+<summary>已经出片但有局部穿帮，能只改那一段吗？</summary>
+
+可以。直接把你跑崩的提示词和翻车现象（比如「第 6 秒手穿模了」「人物带出了原图的黑包」「两个人视线反了」）贴给 Agent，它会跳过重新生成，直接调用 Skill 里的翻车诊断表做最小化修改。
 
 </details>
 

@@ -1,18 +1,19 @@
 <h1 align="center">Cine Director</h1>
 
-<p align="center">One sentence in, a shootable director prompt and a 3-panel character sheet out. Default is a one-take. Default model is MAGI-2.</p>
+<p align="center">One line in, shootable out: character stills, a 3-panel character sheet, and continuity-locked video prompts. One-take by default, tuned for MAGI-2, Seedance 2.5, and MiniMax-h3.</p>
 
 <p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a></p>
 
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_Start-One--line_Install-E8552B?style=for-the-badge" alt="Quick Start" height="36"></a>
-  <a href="prompts/README.md"><img src="https://img.shields.io/badge/Prompts-23_Archived-15171C?style=for-the-badge" alt="Prompts Archive" height="36"></a>
+  <a href="prompts/README.md"><img src="https://img.shields.io/badge/Prompts-25_Archived-15171C?style=for-the-badge" alt="Prompts Archive" height="36"></a>
   <a href="https://x.com/wquguru"><img src="https://img.shields.io/badge/Follow-@wquguru-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow @wquguru on X" height="36"></a>
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Skill-11_Director_Templates-6E40C9?style=flat-square" alt="11 Director Templates">
   <img src="https://img.shields.io/badge/Default_Model-MAGI--2-blue?style=flat-square" alt="MAGI-2">
-  <img src="https://img.shields.io/badge/Compatible-MiniMax--h3%20%7C%20Seedance_2.5-lightgrey?style=flat-square" alt="Compatible Models">
+  <img src="https://img.shields.io/badge/Compatible-Seedance_2.5%20%7C%20MiniMax--h3%20%7C%20Wan_3.0-lightgrey?style=flat-square" alt="Compatible Models">
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License">
 </p>
 
@@ -26,7 +27,7 @@
 
 ## Results
 
-Every image and clip below came straight from prompts this Skill wrote: stills on nano-banana-2 / gpt-image-2.6, video on MAGI-2 reference-to-video (Dec 2–3, 2026).
+Every image and clip below came straight from prompts this Skill wrote: stills on `nano-banana-2` / `gpt-image-2.6`, video on `MAGI-2` reference-to-video (Dec 2–3, 2026).
 
 <table>
 <tr>
@@ -48,9 +49,9 @@ Each case lists every prompt verbatim, from still to character sheet to video. I
 
 ![nano-banana-2 vs gpt-image-2.6 on an identical prompt](docs/compare/gpt-vs-nano.jpg)
 
-Each pair shares a word-for-word identical prompt, one image per model; shown are 6 of 13 still pairs. Across all 13, gpt-image-2.6 comes out brighter and sharper, renders every costume detail and curve the prompt asks for (satin, lace, lacing), and keeps the leads younger. nano-banana-2 reads like a candid snapshot and tones down both the costume and the figure. That is why stills and character sheets default to GPT Image as of [`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e).
+Each pair shares a word-for-word identical prompt, one image per model; shown are 6 of 13 still pairs. Across all 13, `gpt-image-2.6` comes out brighter and sharper, renders every costume detail and curve the prompt asks for (satin, lace, lacing), and keeps the leads younger. `nano-banana-2` reads like a candid snapshot and tones down both the costume and the figure. That is why stills and character sheets default to **GPT Image** as of [`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e).
 
-The character-sheet test is cleaner still: same prompt, same reference still, only the model changes (11 pairs, 2 shown). nano-banana-2 on the left, gpt-image-2.6 on the right:
+The character-sheet test is cleaner still: same prompt, same reference still, only the model changes (11 pairs, 2 shown). `nano-banana-2` on the left, `gpt-image-2.6` on the right:
 
 ![3-panel character sheets: nano-banana-2 vs gpt-image-2.6](docs/compare/character-sheets.jpg)
 
@@ -62,7 +63,50 @@ One board, about 14 hours, 9 commits, a new batch after each Skill change. v0 le
 
 ## Why it exists
 
-AI video breaks on continuity: a character-sheet gray backdrop and panel borders leak into the shot, reverse angles cross the axis, coats and bags appear or vanish, and the person stares blankly at second 0. Cine Director turns several creators' working prompts into one routed Skill, so an agent writes a prompt you can paste into the model under the same directing rules. The default route is a one-take. Storyboards, replication, and talking-head prompts are branches.
+AI video rarely fails because the prose wasn't poetic enough. It breaks on continuity:
+
+- The 18% gray backdrop and white panel borders from a character sheet leak straight into the shot;
+- Reverse angles flip left-right blocking and eyelines mid-dialogue;
+- Coats and handbags appear out of thin air or vanish between beats;
+- Frame 0 starts with the subject staring blankly, or the listener mouths along with the speaker.
+
+**Cine Director** turns 25 battle-tested creator prompts and 6 hard directing rules into an Agent Skill for Claude Code, Codex, and Antigravity. Give it one sentence—or a reference image or clip—and it fills in focal lengths, practical lighting, locked screen axes, physical causality, and sub-second lip-sync timestamps so you get a prompt ready to paste and render.
+
+## What the Skill Can Do
+
+`cine-director` is more than a prompt list—it runs a full **director workflow engine**:
+
+### 1. Automated Workflow & Asset-First Pipeline
+- **Asks before guessing big forks, auto-fills the rest**: When a brief has unresolved forks that would force a full rewrite (reference assets, one-take vs. multi-shot, dialogue source), it asks one round of up to 3 multiple-choice questions and fills duration, aspect ratio, 60:30:10 color, lens, and lighting from genre defaults.
+- **3-step asset-first pipeline**: For looks-heavy or complex-outfit concepts without a reference image, it refuses to wing pure T2V and outputs the full chain in order: **① Hero still (GPT Image by default) → ② 18% gray 3-panel character sheet → ③ `@图片1` downstream video prompt**.
+- **Cross-template plugins**: Built-in modules for **3–5 person roundtable ensembles**, **practical-lit sci-fi VFX**, and **animal/non-human POV** can be layered onto any shot skeleton.
+
+### 2. 11 Production Templates (A–K)
+
+| Template | Best For | What You Get |
+|---|---|---|
+| **A · Continuous One-Take** | Micro-acting drama, selfie POV, lookbook + comedic twist | `DIRECTOR PROMPT` with Stanislavski motivation engine & timed beats |
+| **B · Multi-Shot Storyboard** | 4–10 shot narratives, shot-reverse-shot, variety/comedy | `SHOT 1..N` (7 elements each) + 0.1s audio & dialogue cues |
+| **C · Video Replication & Swap** | Replacing the dancer/subject in a reference clip | `@source` + `@subject` state machine, scene relighting & anti-leakage |
+| **D · Pure T2V Schema** | Industrial pure text-to-video with strict entity/SFX IDs | `# global_caption` + `# reference_bank` + `# shot_timeline` |
+| **E · Split-Screen Character Card** | Lip-sync close-up alongside full-body outfit turns | Left/right split script (continuous speech vs. outfit detail cuts) |
+| **F · UGC Talking-Head Selfie** | 15s fixed-frame wired-earbud creator monologues | Word-locked script format tuned for `MAGI-2` & `Wan 3.0 Prime` |
+| **G · Flat-UI & Beat-Sync Swap** | OOTD, Pantone/boarding-pass UI triggers, zero-frame outfit swaps | Multi-look anchors + BPM/SFX cue sheet + snap/spin transitions |
+| **H · Found Footage & CCTV** | Security cams, bodycams, dashcam suspense | Fisheye distortion, CMOS rolling shutter, low-light noise & mono hum |
+| **I · Stylized & 2D×Live Hybrid** | Stop-motion clay, needle-felted miniatures, 2D cel × live action | Material physics, 12fps stepping & shared practical contact shadows |
+| **J · 1000fps Macro & ASMR** | Commercial high-speed liquid, match-move portals, micro-ASMR | `Speed Ramp` curves, surface tension physics & sub-millimeter Foley |
+| **K · Multi-Clip Ledger & Post** | 30s+ multi-clip relays or high-precision VFX/UI post-prep | Clip N end-state snapshot ledger / white-screen shot list & UI safe zones |
+
+### 3. Six Directing Rules + 12 Negative Banks
+- **Declare `@图片N` once**: Bind reference tags to character names only in the header; use names everywhere else so tag numbers never bleed into frames.
+- **In motion at `0.0s`**: Characters are already breathing, walking, or tracking an eyeline at frame zero—never frozen.
+- **Locked screen axis**: Two-handers lock who is screen-left/right and facing which way so reverse shots never cross the line.
+- **Strip character-sheet studio light**: Automatically instructs the model to drop 3-panel borders, 18% gray backdrops, and flat studio light in favor of scene-motivated lighting.
+- **Prop & wardrobe state machines**: Phone handoffs, putting on glasses, or pajama-to-gown swaps have explicit transition beats—nothing teleports.
+- **12 tailored negative banks**: Blocks plastic CG skin, stray reference coats/bags, extra fingers, listener mouthing, and age-drift on young leads.
+
+### 4. Prompt Debugger (Surgical Fixes)
+Already rendered a clip and one beat broke? Paste the failing prompt and describe what went wrong (halo edges, line-crossing, stray bag, speaker/listener lip bleed, hand clipping). The Skill uses its 12th-bank diagnostic table to patch only the broken lines instead of rewriting from scratch.
 
 ## Quick Start
 
@@ -72,7 +116,7 @@ Tell Claude Code or Codex:
 Install the cine-director skill from https://github.com/wquguru/cine-director, then write me a 15s vertical one-take: outside a convenience store on a rainy night, a guy hands a hot Americano to a girl sheltering from the rain, all in the eyes.
 ```
 
-<details><summary>Manual install</summary>
+<details><summary>Manual install & other agents</summary>
 
 Claude Code (symlinked, so `git pull` keeps it current):
 
@@ -90,25 +134,23 @@ Codex / Antigravity and other agents: open the repo directory; the agent picks u
 ```text
 cine-director/
 ├── AGENTS.md                        # Repo rules & hard directorial constraints
-├── prompts/                         # Original prompts from several creators
+├── prompts/                         # 25 original prompts & workflow notes
 │   ├── image/                       # 3-panel character sheets & 35mm film stills
-│   ├── video-director/              # Continuous blocking / long-take / MAGI-2 prompts
+│   ├── video-director/              # Continuous blocking / long-take / UGC prompts
 │   ├── video-storyboard/            # Multi-shot / shot-reverse-shot / variety / schema
 │   ├── video-replication/           # @source+@subject video replication & state machines
 │   └── workflow-notes/              # Browser automation & model tiering notes
-└── skills/cine-director/            # Skill, name: cine-director
-    ├── SKILL.md                     # 5-step routing & self-check workflow
-    ├── references/                  # Methodology, 5 templates, negative & anti-leakage banks
-    └── assets/                      # Upstream 3-panel character sheet template
+└── skills/cine-director/            # Installable Skill (name: cine-director)
+    ├── SKILL.md                     # 5-step routing, fork questions & self-check
+    ├── references/
+    │   ├── methodology.md           # Breakdown of the 6 directing rules
+    │   ├── templates.md             # Full skeletons for Templates A–K
+    │   └── anti-patterns-and-constraints.md  # 12 negative banks, plugins & debugger
+    └── assets/
+        └── character-sheet-template.md       # 18% gray 3-panel character sheet
 ```
 
 </details>
-
-What you get:
-
-- **Upstream character sheet prompts**: A standardized 18% middle-gray 3-panel character sheet (headless front mannequin + full back + chest-up close-up) to prevent cross-shot face drift.
-- **Ready-to-run director prompts**: Complete with duration, aspect ratio, focal lengths, 60:30:10 color ratios, motivated practical lighting, locked spatial axes, physical causality, and sub-second lip-sync timestamps.
-- **Tailored negative & anti-leakage constraints**: Strips gray studio backgrounds from character cards and blocks stray props (coats, bags), extra fingers, and static staring openings.
 
 <details><summary>What the output looks like (excerpt from the archived "Midnight Café Boarding Pass" prompt)</summary>
 
@@ -131,16 +173,6 @@ Prompts are written in Chinese with English film-term anchors, which is what the
 
 </details>
 
-## What It Covers
-
-| Use Case | Example | Output |
-|---|---|---|
-| Continuous long-take / micro-acting | Late-night café confrontation over a boarding pass | `MAGI-2 DIRECTOR PROMPT` with Stanislavski performance engine & syllable lip-sync |
-| Multi-shot comedy / variety show | Canyon proposal interrupted by a bighorn ram | 5–10 shot storyboard with locked left-right axis & contact-first physics |
-| Video replication / character swap | Swapping a dancer in a reference clip with your character | `@source` + `@subject` prompt with scene relighting & contact shadows |
-| Handheld POV / miniature ads | One-handed smartphone selfie POV, pearl-box doll outfit swap | Anti-stabilizer breathing & optical parallax, or clean prop/costume state machines |
-| Pure T2V structured pipeline | 30s storm lighthouse blackout & restart | `# global_caption` + `# reference_bank` + `# shot_timeline` schema |
-
 ## Selected Archived Prompts
 
 | Title | Type / Spec | Key Technique | Link |
@@ -150,29 +182,30 @@ Prompts are written in Chinese with English film-term anchors, which is what the
 | Canyon Proposal & Ram | Adventure Comedy · 24s 9:16 | Multi-character + text animal, contact-before-fall physics, exact prop text | [View](prompts/video-storyboard/03-canyon-proposal-ram.md) |
 | Outdoor Gesture Dance Swap | Replication · 11s 9:16 | Stripping 3-panel gray studio light, afternoon sun relighting | [View](prompts/video-replication/01-outdoor-gesture-dance.md) |
 
-See [prompts/README.md](prompts/README.md) for all 23 archived prompts and the workflow note.
-
-## How It Works
-
-1. **Requirement Extraction**: Parses duration, aspect ratio, characters, practical lighting, and audio/lip-sync needs from plain language, filling missing specs with genre defaults.
-2. **5-Template Routing**: Picks between Continuous `DIRECTOR PROMPT`, Multi-shot `MAGI-2` Storyboard, `@source+@subject` Replication, Structured Schema, or Split-Screen Card.
-3. **Axis & Physics Locking**: Declares `@图片N` once in the header and uses Chinese character names throughout; locks left-right blocking, in-motion `0.0s` openings, cause-before-effect physics, and closed prop state machines.
-4. **Relighting & Anti-CG**: Explicitly ignores 18% gray studio backgrounds from character cards and applies scene-motivated lighting, skin subsurface scattering, 35mm grain, and contact shadows.
-5. **Constraint Matching & Audit**: Attaches matching anti-drift, anti-leakage, and lip-sync negative prompts before output.
+See [prompts/README.md](prompts/README.md) for all 25 archived prompts and the workflow note.
 
 ## FAQ
 
 <details>
 <summary>How is this different from just asking an LLM to write a video prompt?</summary>
 
-Freeform prompting is fast and flexible. This Skill targets the exact failure modes that break AI video continuity: 3-panel gray studio borders leaking into the scene, reverse-shot axis flips, unwanted coats/bags carried over from reference images, static staring at frame 0, and listeners mouthing along with the speaker.
+Freeform prompting is fast and flexible, but AI video usually breaks on continuity: 3-panel gray studio borders leaking into the scene, reverse-shot axis flips, unwanted coats/bags carried over from reference images, static staring at frame 0, and listeners mouthing along with the speaker. Cine Director turns those set failures into hard rules, routes to the right shot structure, and runs a pre-output checklist.
 
 </details>
 
 <details>
 <summary>Which video model should I use by default?</summary>
 
-Prompts default to **MAGI-2** for everyday narrative and long-take work due to its cost-performance balance. For lightweight reference-video character swaps, **MiniMax-h3** is fast and economical. Reserve **Seedance 2.5** for high-difficulty scenes with dense hard cuts, complex fluid/collision physics, or rapid multi-language dialogue.
+- **Stills & 3-panel character sheets**: **GPT Image** by default (sharper rendering, truer wardrobe details, and younger leads in our A/B tests).
+- **Primary video model**: **MAGI-2** for everyday narrative and long-take work; **Wan 3.0 Prime** is also supported for 15s single-person UGC talking-head clips.
+- **Volume & high-difficulty fallback**: **MiniMax-h3** is fast and economical for simple reference-video character swaps; switch the header to **Seedance 2.5** for dense hard cuts, complex fluid/collision physics, or rapid multi-language dialogue.
+
+</details>
+
+<details>
+<summary>Can I fix just one broken beat in an already-generated clip?</summary>
+
+Yes. Paste the prompt you ran and describe what went wrong (e.g., "hand clips at 6s", "carried over a black bag from the reference", "eyelines flipped"). The Skill skips full regeneration and applies a targeted patch from its Prompt Debugger mapping.
 
 </details>
 
