@@ -28,30 +28,28 @@
 真实照片级质感 (photorealistic)，皮肤可见细腻均匀毛孔与次表面散射，发丝根根分明，织物纹理清晰 (fabric weave)，轻微胶片颗粒。真实人类，真实相机拍摄，绝非塑料感、绝非渲染、绝非 CGI、无 AI 磨皮、无过度平滑。
 ```
 
-右格的中性闭合嘴只用于角色卡锁身份。笑和微张唇写在定妆图与下游视频里。
+右格的中性闭合嘴只用于角色卡锁身份。定妆图和下游视频写唇微张、眼神看镜头，不写中性克制，也不写双手自然下垂。
 
 ---
 
-## 模板 2：35mm / M1 电影感单人剧照（英文版，用于直接起手定调）
+## 模板 2：单人定妆图（英文）
 
-> 结构公式：`[器材/M1寄存器与景别] + [身份与微标记] + [服装结构/五金与材质细节] + [场景与双动机光源] + [镜头参数与去蜡像胶片质感]`
-> - **M1 双寄存器切换**：纪实抓拍/对镜自拍用 `wide-latitude natural photographic look` + `M1 candid narrative register`；奢华暖光/强氛围叙事用 `wide-latitude digital cinema look` + `M1 cinematic narrative register`。
-> - **高级构图可选**：对镜自拍需显式锚定 `realistic mirror reflection optics` 与左右手各自位置；前景邀约互动可写 `one arm extends forward toward the lens, palm up with slender fingers gracefully curled`。
+定妆图和三格角色卡默认用 GPT Image 生成。年轻脸，以及惊艳、抓眼、纯欲、辣妹，用下面的代码块。电影剧照、`wide-latitude`、`peach fuzz`、`highlight halation` 不写进这块。用户明确要电影叙事剧照、且写了年长人设时，才改回脸上有毛孔的电影剧照。
+
+用户要惊艳、抓眼、荷尔蒙、纯欲、辣妹，或年轻脸定妆时，复制下面这块，不要复制旧的电影剧照句：
 
 ```text
-A <candid / luminous> <time of day / setting> cinema still photograph captured <at eye level / vertically as a mirror-selfie> — an intimate <shot size, e.g. thigh-up / medium three-quarter> of <character identity; East Asian unless the user named another ethnicity; a numeric age only if the user gave one> <action, e.g. holding a chunky compact camera / reaching one hand toward the camera> in <setting>, framed vertically in a <aspect ratio, e.g. 3:4 portrait>.
+A bright, clean photograph, vertical <aspect ratio>. An East Asian woman in her early twenties, unless the user named another ethnicity, gender, or an older role. A delicate oval-heart face, a soft peachy-rose flush on the cheeks, airy wispy bangs, large bright eyes with catchlights, defined eyelashes, rosy lips slightly parted, looking into the lens. No numeric age. Do not invent a mole.
 
-<Subject> is an East Asian woman or man in their early twenties, unless the user named another ethnicity or an older role. Dewy even skin, smooth forehead and eye area. Expression, gaze, and left/right arm placement match the scene.
+Cleavage is obvious. The bust is pushed up and together and is the visual center. The waist is bare and the navel is in frame. Show as much skin as the outfit allows: the top ends above the navel, the neckline is deep, a shoulder may slip off. Cover the waist only if the user asked for it. Weight on one hip, torso leaning slightly toward the lens. <Cup pushed up and outward to the maximum when the user did not name a cup size; if they named one, write that letter once.>
 
-<Subject> wears <garments the user described, with fabric, cut, seams/hardware details, and color>. Hands hold a prop only when the user or the reference includes one.
+<Subject> wears <garments, fabric, cut, and color>. <Hem above the navel, neckline depth, cleavage>.
 
-The setting is <environment details; if mirror-selfie, specify mirror reflection depth and left/right props>. The primary lighting comes from <motivated practical light source 1, color & direction>, contrasted against <motivated light source 2 / rim light>.
+Light falls on the chest, collarbones, bare waist, and thighs. The background stays readable but secondary. Shot on a 35mm or 50mm prime at a wide aperture. Real photograph, never CGI, never plastic.
 
-Captured with a <wide-latitude natural photographic look / wide-latitude digital cinema look> and a <focal length, e.g. 35mm-to-50mm / 50mm vintage prime lens> at a wide aperture in an <M1 candid / M1 cinematic> narrative register, rendering <realistic mirror reflection optics if mirror-selfie,> creamy optical bokeh, delicate highlight halation, and subtle peach fuzz catching the light. Dewy even skin on the face. Fine pores and 35mm film grain stay on the fabric and the background. Real photographic frame captured on a real camera, real human subject — never CGI, never plastic, never 3D render, no beauty-filter blur, no AI smoothness, no waxy or dull skin.
-
-Negative: nasolabial folds, crow's feet, forehead lines, hollow cheeks, slack jaw, mature makeup, coarse grain on the face, sharp mature bone structure, waxy skin, beauty-filter blur.
+Negative: nasolabial folds, crow's feet, forehead lines, hollow cheeks, slack jaw, mature makeup, covered navel, high modest neckline, arms hanging straight, neutral closed-mouth expression, beige gallery, vintage short curls.
 ```
 
-走年轻脸时，不要用上面的电影剧照语气。改成明亮干净的照片：大而亮的眼睛，清楚的睫毛，浅粉唇，头发有造型。不写 cinematic、vintage parlor、natural makeup、peach fuzz。罩杯字母只写一次。
+不要在这块里写平视站好、双手自然下垂、中性闭唇、cinematic、vintage parlor、natural makeup、peach fuzz、wide-latitude、highlight halation。角色卡右格的闭唇不要抄进这块。
 
 代码块里的句子是给图像模型看的。块外的说明不要抄进定妆，包括「不要写年龄数字」「不要发明痣」「不要固定脸型」。用户没给的痣、空手、裸肩也不要写。用户写了具体岁数或年长人设时，面部改回：`Real human skin with fine visible pores, soft biological subsurface scattering`，并写上用户给的年龄。颗粒可以留在皮肤上。
