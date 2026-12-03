@@ -18,6 +18,46 @@
 
 <p align="center">⭐ If this prompt engine and Skill helps your AI video workflow, drop a Star so more creators can find it</p>
 
+<p align="center">
+  <img src="docs/demo.gif" width="792" alt="Three vertical MAGI-2 clips: a woman in a burgundy velvet gown at a vending machine on a rainy night, a woman in a black cami and mini skirt flipping her hair mid-jump in a neon dance studio, and a girl in a pink lace dress puffing her cheeks and crossing her eyes">
+</p>
+
+<p align="center"><sub>One-line idea → cine-director writes the stills, character sheet, and video prompt → MAGI-2 renders it. The neon dance studio clip in the middle uses the current default pipeline (GPT Image stills and character sheet)</sub></p>
+
+## Results
+
+Every image and clip below came straight from prompts this Skill wrote: stills on nano-banana-2 / gpt-image-2.6, video on MAGI-2 reference-to-video (YouArt, Dec 2–3, 2026). Full board: [YouArt canvas](https://youart.ai/zh/canvas/e4076f4d-e2d3-4aa3-980b-f22a42823cf2).
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/gifs/corn-twist.gif"><br><b>Sultry, then corn</b> · 15s 9:16<br>A slow, sexy open, then at 11.4s she grabs an ear of corn and chomps it into the lens</td>
+<td width="50%" valign="top"><img src="docs/gifs/dessert-shop.gif"><br><b>Dessert shop beat-sync</b> · 16s 9:16<br>Twin tails, heart hands, cuts on the beat</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/gifs/rainy-night-towel.gif"><br><b>Drying his hair, rainy night</b> · 18s 16:9<br>Two-hander with the screen axis locked; the towel stays in hand the whole shot</td>
+<td width="50%" valign="top"><img src="docs/gifs/yellowstone-sunset.gif"><br><b>Yellowstone at sunset</b> · 18s 16:9<br>Same couple, new location, backlight and wind in the hair</td>
+</tr>
+</table>
+
+### GPT Image vs nano banana, same prompt
+
+![nano-banana-2 vs gpt-image-2.6 on an identical prompt](docs/compare/gpt-vs-nano.jpg)
+
+Both pairs use a word-for-word identical prompt (Skill at `9c3fe02`, one image each). gpt-image-2.6 renders everything the prompt asks for: satin sheen, heart lace, lacing, the figure. It is brighter and sharper. nano-banana-2 reads more like a candid snapshot and tones down both the costume detail and the figure. That is why stills and character sheets default to GPT Image as of [`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e).
+
+Character sheets show the same gap: nano-banana-2 on top, gpt-image-2.6 below (different characters, same template):
+
+![3-panel character sheets: nano-banana-2 vs gpt-image-2.6](docs/compare/character-sheets.jpg)
+
+### Every commit changes the output
+
+![Generations grouped by commit](docs/timeline.jpg)
+
+One board, about 14 hours, 9 commits, a new batch after each Skill change. v0 leads look older and carry moles nobody asked for. [`64ad609`](https://github.com/wquguru/cine-director/commit/64ad609) defaults to young East Asian leads without invented marks; [`9c3fe02`](https://github.com/wquguru/cine-director/commit/9c3fe02) drops the negatives that aged faces; [`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e) switches to GPT Image and frames attractive leads face-and-figure first. Each batch is a different scene, so read this as a timeline, not a controlled comparison; batches are grouped by which two commits their generation time falls between.
+
 ## Why it exists
 
 AI video breaks on continuity: a character-sheet gray backdrop and panel borders leak into the shot, reverse angles cross the axis, coats and bags appear or vanish, and the person stares blankly at second 0. Cine Director turns several creators' working prompts into one routed Skill, so an agent writes a prompt you can paste into the model under the same directing rules. The default route is a one-take. Storyboards, replication, and talking-head prompts are branches.
@@ -130,7 +170,8 @@ Prompts default to **MAGI-2** for everyday narrative and long-take work due to i
 
 ## Roadmap
 
-- [ ] Add side-by-side demo GIFs (`docs/demo.gif`) for each prompt architecture
+- [x] Demo GIFs and a GPT Image vs nano banana comparison (see [Results](#results))
+- [ ] Re-run one fixed brief on every Skill version for a controlled before/after
 - [ ] Add a lightweight linter script to validate timeline continuity and `@` tag leaks
 - [ ] Continue archiving new prompt patterns and production breakdowns
 

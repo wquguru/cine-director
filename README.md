@@ -18,6 +18,46 @@
 
 <p align="center">⭐ 如果这套提示词引擎和 Skill 帮到了你的 AI 视频创作，欢迎点个 Star 让更多人找到它</p>
 
+<p align="center">
+  <img src="docs/demo.gif" width="792" alt="三条 MAGI-2 竖屏成片：雨夜贩卖机前的酒红丝绒长裙女生、霓虹练舞室里甩发起跳的黑色吊带短裙女生、粉色蕾丝裙女生鼓腮斗鸡眼破功">
+</p>
+
+<p align="center"><sub>一句话描述 → cine-director 写定妆照、三格角色卡和视频提示词 → MAGI-2 出片。中间这条「霓虹练舞室」是当前默认管线（GPT Image 定妆 + 角色卡）的成片</sub></p>
+
+## 成片
+
+下面所有图和视频都由本仓库 Skill 写的提示词直接生成：静帧用 nano-banana-2 / gpt-image-2.6，视频用 MAGI-2 参考生视频（YouArt，2026-12-02 至 12-03）。完整画布：[youart.ai 画布](https://youart.ai/zh/canvas/e4076f4d-e2d3-4aa3-980b-f22a42823cf2)。
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/gifs/corn-twist.gif"><br><b>擦边反转啃玉米</b> · 15s 9:16<br>性感开场，11.4 秒抄起玉米怼脸啃，破功</td>
+<td width="50%" valign="top"><img src="docs/gifs/dessert-shop.gif"><br><b>甜品店卡点转场</b> · 16s 9:16<br>街边甜品店门口，双马尾卡点比心</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/gifs/rainy-night-towel.gif"><br><b>雨夜擦发</b> · 18s 16:9<br>双人，左右轴线锁死，毛巾持握状态跨全片</td>
+<td width="50%" valign="top"><img src="docs/gifs/yellowstone-sunset.gif"><br><b>黄石山顶夕阳</b> · 18s 16:9<br>同一对角色换景，逆光与风吹发丝</td>
+</tr>
+</table>
+
+### GPT Image 对比 nano banana：同一条提示词
+
+![同一提示词下 nano-banana-2 与 gpt-image-2.6 的对比](docs/compare/gpt-vs-nano.jpg)
+
+两组提示词逐字相同（Skill 版本 `9c3fe02`，各出 1 张）。gpt-image-2.6 把提示词里的缎面光泽、心形蕾丝、绑带、身材曲线都画出来了，画面更亮更锐；nano-banana-2 更像随手实拍，服装细节和身材都往保守方向走。所以 [`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e) 起，静帧和三格角色卡默认用 GPT Image。
+
+三格角色卡也一样，上为 nano-banana-2，下为 gpt-image-2.6（不同角色，同一套模板）：
+
+![三格角色卡：nano-banana-2 与 gpt-image-2.6](docs/compare/character-sheets.jpg)
+
+### 每次提交，出图都在变
+
+![按 commit 分批的生成结果时间线](docs/timeline.jpg)
+
+同一个画布、约 14 小时、9 次提交：每改一次 Skill 就接着出一批。v0 的人物偏成熟、带凭空加的痣；[`64ad609`](https://github.com/wquguru/cine-director/commit/64ad609) 默认年轻东亚主角、不再乱加痣；[`9c3fe02`](https://github.com/wquguru/cine-director/commit/9c3fe02) 去掉把人拍老的负面词；[`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e) 换 GPT Image、主角改为脸和身材优先的构图。每批题材不同，这里是时间线，不是同题对比；批次按生成时间落在哪两次提交之间划分。
+
 ## 为什么有用
 
 AI 视频翻车多半出在连续性：角色卡灰底和分栏边框进了正片、双人正反打越轴、风衣和包凭空出现或消失、第 0 秒人物静止发呆。Cine Director 把多位创作者的实战提示词收成一套可路由的 Skill，让 Agent 按同一套导演纪律写出可直接投喂的提示词。默认走一镜到底，分镜、复刻和口播是分支。
@@ -135,7 +175,8 @@ Skill 默认输出 **MAGI-2** 规格的提示词作为日常主力（性价比�
 
 ## 路线图
 
-- [ ] 补充各架构生成成片的对比 demo 动图（`docs/demo.gif`）
+- [x] 成片动图与 GPT Image / nano banana 对比（见[成片](#成片)）
+- [ ] 同一条 brief 在各版本 Skill 上重跑的同题对比
 - [ ] 增加自动化提示词自检脚本（校验时间轴连续性、`@图片N` 泄露与口型格式）
 - [ ] 持续归档新题材原始提示词与实战复盘
 
