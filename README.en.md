@@ -20,23 +20,25 @@
 <p align="center">⭐ If this prompt engine and Skill helps your AI video workflow, drop a Star so more creators can find it</p>
 
 <p align="center">
-  <img src="docs/demo.gif" width="792" alt="Three vertical MAGI-2 clips: a woman in a burgundy velvet gown at a vending machine on a rainy night, a woman in a black cami and mini skirt flipping her hair mid-jump in a neon dance studio, and a girl in a pink lace dress puffing her cheeks and crossing her eyes">
+  <img src="docs/gifs/haute-couture-8outfits.gif" width="320" alt="8-outfit sweet-cool to haute couture beat-synced lookbook clip on MAGI-2">
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/gifs/neon-dance-studio.gif" width="320" alt="A woman in a black cami and mini skirt flipping her hair mid-jump in a neon dance studio">
 </p>
 
-<p align="center"><sub>One-line idea → cine-director writes the stills, character sheet, and video prompt → MAGI-2 renders it. The neon dance studio clip in the middle uses the current default pipeline (GPT Image stills and character sheet)<br>Full prompts for all three: <a href="docs/cases/vending-machine.md">vending machine</a> · <a href="docs/cases/neon-dance-studio.md">neon dance studio</a> · <a href="docs/cases/cross-eyed-gag.md">cross-eyed gag</a></sub></p>
+<p align="center"><sub>One-line idea → cine-director writes the stills, character sheet, and video prompt → MAGI-2 renders it<br>Full prompts: <a href="docs/cases/haute-couture-8outfits.md">8-outfit haute couture lookbook</a> · <a href="docs/cases/neon-dance-studio.md">neon dance studio</a> · <a href="docs/cases/README.md">all cases</a></sub></p>
 
-## Results
+## Results & Asset Pipeline
 
-Every image and clip below came straight from prompts this Skill wrote: stills on `nano-banana-2` / `gpt-image-2.6`, video on `MAGI-2` reference-to-video (Dec 2–3, 2026).
+Every image and clip below came straight from prompts this Skill wrote: stills and character sheets default to **GPT Image**, and video renders on **MAGI-2** reference-to-video.
 
 <p align="center">
-  <img src="docs/gifs/yellowstone-sunset.gif" width="792" alt="Yellowstone at sunset two-hander: golden-hour backlight and wind in the hair"><br>
-  <b>Yellowstone at sunset</b> · 18s 16:9 · Backlight and wind in the hair · <a href="docs/cases/yellowstone-sunset.md">View full prompts</a>
+  <img src="docs/cases/img/haute-couture-assets.jpg" width="792" alt="Upstream asset pipeline: sweet-cool hero still, crimson haute couture still, and 18% gray 3-panel character sheet"><br>
+  <b>Asset-First Pipeline</b> · Sweet-cool hero still → identity-locked couture still → 18% gray 3-panel sheet → 8-outfit beat-synced video · <a href="docs/cases/haute-couture-8outfits.md">View full prompts</a>
 </p>
 
 Each case lists every prompt verbatim, from still to character sheet to video. Index: [docs/cases](docs/cases/README.md).
 
-### GPT Image vs nano banana, same prompt
+<details><summary>GPT Image vs nano banana on an identical prompt (why GPT Image is the default)</summary>
 
 ![nano-banana-2 vs gpt-image-2.6 on an identical prompt](docs/compare/gpt-vs-nano.jpg)
 
@@ -46,11 +48,7 @@ The character-sheet test is cleaner still: same prompt, same reference still, on
 
 ![3-panel character sheets: nano-banana-2 vs gpt-image-2.6](docs/compare/character-sheets.jpg)
 
-### Every commit changes the output
-
-![Generations grouped by commit](docs/timeline.jpg)
-
-One board, about 14 hours, 9 commits, a new batch after each Skill change. v0 leads look older and carry moles nobody asked for. [`64ad609`](https://github.com/wquguru/cine-director/commit/64ad609) defaults to young East Asian leads without invented marks; [`9c3fe02`](https://github.com/wquguru/cine-director/commit/9c3fe02) drops the negatives that aged faces; [`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e) switches to GPT Image and frames attractive leads face-and-figure first. Each batch is a different scene, so read this as a timeline, not a controlled comparison; batches are grouped by which two commits their generation time falls between.
+</details>
 
 ## Why it exists
 

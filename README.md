@@ -20,23 +20,25 @@
 <p align="center">⭐ 如果这套提示词引擎和 Skill 帮到了你的 AI 视频创作，欢迎点个 Star 让更多人找到它</p>
 
 <p align="center">
-  <img src="docs/demo.gif" width="792" alt="三条 MAGI-2 竖屏成片：雨夜贩卖机前的酒红丝绒长裙女生、霓虹练舞室里甩发起跳的黑色吊带短裙女生、粉色蕾丝裙女生鼓腮斗鸡眼破功">
+  <img src="docs/gifs/haute-couture-8outfits.gif" width="320" alt="林飒 8 套甜酷至高定卡点变装成片">
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/gifs/neon-dance-studio.gif" width="320" alt="霓虹练舞室里甩发起跳的黑色吊带短裙女生">
 </p>
 
-<p align="center"><sub>一句话描述 → cine-director 自动写定妆照、三格角色卡和视频提示词 → MAGI-2 直出。中间「霓虹练舞室」为当前默认管线（GPT Image 定妆 + 角色卡）成片<br>三条完整提示词：<a href="docs/cases/vending-machine.md">贩卖机</a> · <a href="docs/cases/neon-dance-studio.md">霓虹练舞室</a> · <a href="docs/cases/cross-eyed-gag.md">斗鸡眼</a></sub></p>
+<p align="center"><sub>一句话描述 → cine-director 自动写定妆照、三格角色卡和视频提示词 → MAGI-2 直出<br>完整提示词：<a href="docs/cases/haute-couture-8outfits.md">8 套甜酷/高定卡点变装</a> · <a href="docs/cases/neon-dance-studio.md">霓虹练舞室</a> · <a href="docs/cases/README.md">全部案例索引</a></sub></p>
 
-## 成片
+## 成片与上游资产
 
-下面所有图和视频都由本仓库 Skill 生成的提示词直出：静帧用 `nano-banana-2` / `gpt-image-2.6`，视频用 `MAGI-2` 参考生视频（2026-12-02 至 12-03）。
+下面所有图和视频都由本仓库 Skill 生成的提示词直出：定妆照与三格角色卡默认用 **GPT Image**，视频用 **MAGI-2** 参考生视频。
 
 <p align="center">
-  <img src="docs/gifs/yellowstone-sunset.gif" width="792" alt="黄石山顶夕阳双人成片：逆光与风吹发丝自然连贯"><br>
-  <b>黄石山顶夕阳</b> · 18s 16:9 · 逆光与风吹发丝自然连贯 · <a href="docs/cases/yellowstone-sunset.md">查看完整提示词</a>
+  <img src="docs/cases/img/haute-couture-assets.jpg" width="792" alt="上游资产流水线：造型A甜酷定妆照、造型B绯红高定定妆照、18%中灰三格角色卡"><br>
+  <b>资产先行流水线</b> · 甜酷定妆 → 同脸高定换装 → 18% 灰三格锁脸角色卡 → 8 套卡点变装直出 · <a href="docs/cases/haute-couture-8outfits.md">查看完整提示词</a>
 </p>
 
 每个案例都公开了从定妆照、三格角色卡到视频提示词的全文，索引见 [docs/cases](docs/cases/README.md)。
 
-### 实测对比：同一条提示词，GPT Image vs nano banana
+<details><summary>实测对比：同一条提示词，GPT Image vs nano banana（为什么默认切到 GPT Image）</summary>
 
 ![同一提示词下 nano-banana-2 与 gpt-image-2.6 的对比](docs/compare/gpt-vs-nano.jpg)
 
@@ -46,11 +48,7 @@
 
 ![三格角色卡：nano-banana-2 与 gpt-image-2.6](docs/compare/character-sheets.jpg)
 
-### 每次改 Skill，出片都在肉眼变好
-
-![按 commit 分批的生成结果时间线](docs/timeline.jpg)
-
-同一个画布、约 14 小时、9 次提交，每改一版 Skill 就接着出一批。最早的版本人物偏成熟、还会凭空加痣；[`64ad609`](https://github.com/wquguru/cine-director/commit/64ad609) 默认年轻东亚主角、不再乱加脸部标记；[`9c3fe02`](https://github.com/wquguru/cine-director/commit/9c3fe02) 删掉了把人拍老的负面词；[`b4b606e`](https://github.com/wquguru/cine-director/commit/b4b606e) 换上 GPT Image，改为脸和身材优先的构图。（每批题材不同，这里是迭代时间线，批次按生成时间落在哪两次提交之间划分。）
+</details>
 
 ## 为什么做这个
 
