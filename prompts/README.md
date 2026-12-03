@@ -2,7 +2,7 @@
 
 本目录按**生产阶段与提示词架构**归档多位创作者的原始提示词，原文保持不动。未在文件头标注作者的篇目来自 John（[@johnAGI168](https://x.com/johnAGI168)）。另有创作者包括陶阿狗君（[@taoagou_X](https://x.com/taoagou_X)），具体篇目以各文件头部的作者字段为准。
 
-共收录 23 份提示词（已去重：大峡谷求婚提示词在原始素材中重复出现一次，仅保留一份完整版）与 1 份工作流/模型选型笔记。
+共收录 25 份提示词（已去重：大峡谷求婚提示词在原始素材中重复出现一次，仅保留一份完整版）与 1 份工作流/模型选型笔记。
 
 ## 目录索引
 
@@ -11,6 +11,8 @@
 | --- | --- | --- | --- |
 | [01-cinematic-night-alley.md](./image/01-cinematic-night-alley.md) | 电影感单人剧照（英文） | 3:4 | 35mm 胶片、手机屏冷白仰光+路灯轮廓光、面部星形痣锚点 |
 | [02-three-panel-character-sheet.md](./image/02-three-panel-character-sheet.md) | 三格人物设定参考图 | 横向三格 | 左格正面无头人台、中格背面全身、右格齐胸特写；18% 中灰无影平光 |
+| [03-gym-mirror-selfie.md](./image/03-gym-mirror-selfie.md) | 健身房对镜自拍剧照（M1 Candid） | 3:4 | `M1 candid narrative register`、对镜光学反射、手持白色卡片机、粉色杠铃片 10% 呼应 |
+| [04-closet-pov-invitation.md](./image/04-closet-pov-invitation.md) | 暖光衣帽间前景伸手剧照（M1 Cinematic） | 3:4 | `M1 cinematic narrative register`、前景伸手透视、`highlight halation`、非写实发色真人化 |
 
 ### 2. 连续调度导演提示词（`video-director/`）
 > 结构特征：`GLOBAL CONTINUITY`（含 60:30:10 色彩法则）+ `CAMERA CONTINUITY` + `PERFORMANCE/ACTION ENGINE` + 分时段节拍 + `Negative`
