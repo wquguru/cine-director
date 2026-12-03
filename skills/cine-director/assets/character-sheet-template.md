@@ -19,7 +19,7 @@
 
 三格统一背景：平坦均匀的 18% 中灰无缝背景，单一色值，无渐变无衰减 (flat 18% gray seamless)。无方向无阴影的正面照明，四周补光均匀一致，无主光侧、无阴影侧、无轮廓光、无边缘光 (shadowless frontal illumination)，背景无任何投影，脚下无接触阴影 (zero cast shadow)，三格光照完全一致。
 
-真实照片级质感 (photorealistic)。右格面部为二十岁出头的成年人，水光匀净，额与眼周平滑，无法令纹、无眼角细纹、无抬头纹、无面颊凹陷、无下颌松弛、无熟龄妆、无脸部粗颗粒。毛孔与轻微胶片颗粒只留在衣料和 18% 灰底上。发丝根根分明，织物纹理清晰 (fabric weave)。真实人类，真实相机拍摄，绝非塑料感、绝非渲染、绝非 CGI、无 AI 磨皮、无过度平滑。男女主角都用这一句。
+真实照片级质感 (photorealistic)。右格面部为二十岁出头的成年人，封面级骨相仍在：皮肤柔光匀净，颧骨带一层活的高光，额与眼周平滑，眼睛亮而清，睫毛分开。无法令纹、无眼角细纹、无抬头纹、无面颊凹陷、无下颌松弛、无熟龄妆、无脸部粗颗粒、无玻璃皮、无娃娃眼、无美颜磨皮。毛孔与轻微胶片颗粒只留在衣料和 18% 灰底上。发丝根根分明，织物纹理清晰 (fabric weave)。真实人类，真实相机拍摄，绝非塑料感、绝非渲染、绝非 CGI、无过度平滑。男女主角都用这一句。右格仍是闭唇锁脸，不把定妆的微张唇抄进这一格。
 ```
 
 用户写了具体岁数或年长人设时，把最后一句换成：
@@ -39,15 +39,15 @@
 用户要惊艳、抓眼、荷尔蒙、纯欲、辣妹，或年轻脸定妆时，复制下面这块，不要复制旧的电影剧照句：
 
 ```text
-A bright, clean photograph, vertical <aspect ratio>. An East Asian woman in her early twenties, unless the user named another ethnicity, gender, or an older role. A delicate oval-heart face, a soft peachy-rose flush on the cheeks, airy wispy bangs, large bright eyes with catchlights, defined eyelashes, rosy lips slightly parted, looking into the lens. No numeric age. Do not invent a mole.
+A bright, clean photograph, vertical <aspect ratio>. An East Asian woman in her early twenties, unless the user named another ethnicity, gender, or an older role. A delicate oval-heart face, high smooth cheekbones, a clean narrow jaw, a small straight nose with a soft tip. Bright clear eyes, long almond shape, neat double eyelids, dark irises with a fine inner ring, one clean window-shaped catchlight, lashes long and separated. Soft luminous skin, even tone, a living highlight along the cheekbone and the bridge of the nose, faint natural flush high on the cheeks. Lips full, clean rose color, slightly parted, smooth. Airy wispy bangs. Looking into the lens.
 
 Cleavage is obvious. The bust is pushed up and together and is the visual center. The waist is bare and the navel is in frame. Show as much skin as the outfit allows: the top ends above the navel, the neckline is deep, a shoulder may slip off. Cover the waist only if the user asked for it. Weight on one hip, torso leaning slightly toward the lens. <Cup pushed up and outward to the maximum when the user did not name a cup size; if they named one, write that letter once.>
 
 <Subject> wears <garments, fabric, cut, and color>. <Hem above the navel, neckline depth, cleavage>.
 
-Light falls on the chest, collarbones, bare waist, and thighs. The background stays readable but secondary. Shot on a 35mm or 50mm prime at a wide aperture. Real photograph, never CGI, never plastic.
+Light falls on the chest, collarbones, bare waist, and thighs, with the same living highlight on the cheekbone. The background stays readable but secondary. Shot on a 35mm or 50mm prime at a wide aperture. Real photograph, cover-girl beauty, living skin, never CGI, never plastic.
 
-Negative: nasolabial folds, crow's feet, forehead lines, hollow cheeks, slack jaw, mature makeup, covered navel, high modest neckline, arms hanging straight, neutral closed-mouth expression, beige gallery, vintage short curls.
+Negative: plain face, tired eyes, small dull eyes, doll eyes, glass skin, beauty-filter blur, ring-light catchlights, heavy blush, waxy skin, uneven brows, chapped lips, visible pores, acne, baby hairs, nasolabial folds, crow's feet, forehead lines, hollow cheeks, slack jaw, mature makeup, covered navel, high modest neckline, arms hanging straight, neutral closed-mouth expression, beige gallery, vintage short curls.
 ```
 
 不要在这块里写平视站好、双手自然下垂、中性闭唇、cinematic、vintage parlor、natural makeup、peach fuzz、wide-latitude、highlight halation。角色卡右格的闭唇不要抄进这块。
