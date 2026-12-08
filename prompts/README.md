@@ -2,7 +2,7 @@
 
 本目录按**生产阶段与提示词架构**归档多位创作者的原始提示词，原文保持不动。未在文件头标注作者的篇目来自 John（[@johnAGI168](https://x.com/johnAGI168)）。另有创作者包括陶阿狗君（[@taoagou_X](https://x.com/taoagou_X)），具体篇目以各文件头部的作者字段为准。
 
-共收录 25 份提示词（已去重：大峡谷求婚提示词在原始素材中重复出现一次，仅保留一份完整版）与 1 份工作流/模型选型笔记。
+共收录 28 份提示词（已去重：大峡谷求婚提示词在原始素材中重复出现一次，仅保留一份完整版）与 3 份工作流笔记（含 2 份成片逆向拆解）。HappyWan 篇目的文件名沿用旧代号 `black-falcon`。
 
 ## 目录索引
 
@@ -42,6 +42,9 @@
 | [06-bedroom-towel-reaction.md](./video-storyboard/06-bedroom-towel-reaction.md) | 双人剧情反应戏掀被 | 20s / 16:9 | 快动作接长停顿反应、延迟揭示男主、双毛巾道具隔离 |
 | [07-maid-split-screen-card.md](./video-storyboard/07-maid-split-screen-card.md) | 蓝白蕾丝女仆装分屏角色卡 | 6s / 16:9 | 左右分屏（左连续说话口型 / 右全身转身+细节特写硬切） |
 | [08-storm-lighthouse-schema.md](./video-storyboard/08-storm-lighthouse-schema.md) | 风暴灯塔纯文生视频 Schema | 30s / 16:9 | `# global_caption / # reference_bank / # shot_timeline / # audio_event_timeline` |
+| [09-supercar-market-drift-black-falcon.md](./video-storyboard/09-supercar-market-drift-black-falcon.md) | 45s 市集超跑漂移车戏（HappyWan） | 45s / 16:9 | `@image1..3` 多资产街区拼装、19 镜高潮加密切点、子弹时间 120° 环绕与声场压低/恢复、擦痕状态继承 |
+| [10-1971-sf-crime-chase-black-falcon.md](./video-storyboard/10-1971-sf-crime-chase-black-falcon.md) | 1971 旧金山复古警匪追车（HappyWan） | 长分镜 / 21:9 | 35mm 变形宽银幕、实拍特技声明、`Shot 1..4` 经典叙事、尾段切入 funk bass 配乐 |
+| [11-coastal-megacity-tsunami-black-falcon.md](./video-storyboard/11-coastal-megacity-tsunami-black-falcon.md) | 45s 海啸吞城灾难大片（HappyWan） | 45s / 宽屏 | 极简高概念一句话、14 次硬切奇观节点、结尾声画骤停死寂反转 |
 
 ### 4. 参考视频复刻与人物替换（`video-replication/`）
 > 结构特征：`@source` 保留/剥离 + `@subject` 忽略灰底平光 + **环境重打光 (Relighting)** + **排他性防残留约束** + **状态机**
@@ -55,3 +58,5 @@
 
 ### 5. 工作流与模型选型笔记（`workflow-notes/`）
 - [01-replication-workflow-and-models.md](./workflow-notes/01-replication-workflow-and-models.md)：Antigravity + 内置浏览器驱动视频复刻流程、Gemini 3.8 / MiniMax-h3 / Seedance 2.5 模型分级选型。
+- [02-happywan-launch-film-breakdown.md](./workflow-notes/02-happywan-launch-film-breakdown.md)：HappyWan 官方发布片（2:49）逆向拆解，多段生成 + 后期总装的段落表、贯穿线与角色参考池，对应模板 K 模式三。
+- [03-happywan-higgsfield-feature-reel-breakdown.md](./workflow-notes/03-happywan-higgsfield-feature-reel-breakdown.md)：Higgsfield 版 HappyWan 功能宣传片（1:24）逆向拆解，一段一卖点的单段直出 + 字卡包装，含 3D 白模预演 → 多机位、灰模 → 写实两种输入法；片中 Logo 证实 Black Falcon 即 HappyWan。

@@ -128,7 +128,7 @@ cine-director/
 │   ├── video-director/              # 连续调度 / 一镜到底 / 口播提示词
 │   ├── video-storyboard/            # 多镜头分镜 / 正反打 / 综艺 / Schema
 │   ├── video-replication/           # @source+@subject 参考视频复刻与状态机
-│   └── workflow-notes/              # 浏览器自动化复刻与模型分级笔记
+│   └── workflow-notes/              # 浏览器自动化复刻、模型分级笔记与成片拆解
 └── skills/cine-director/            # 可安装 Skill（name: cine-director）
     ├── SKILL.md                     # 5 步路由、分叉提问与自检工作流
     ├── references/

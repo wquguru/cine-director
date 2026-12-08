@@ -13,7 +13,7 @@
 │   ├── video-director/              # 连续调度/长镜头/表演引擎类导演提示词
 │   ├── video-storyboard/            # 多镜头分镜/正反打/综艺/Schema 类提示词
 │   ├── video-replication/           # 参考视频复刻与人物替换类提示词
-│   └── workflow-notes/              # 浏览器自动化复刻工作流与模型分级笔记
+│   └── workflow-notes/              # 浏览器自动化复刻工作流、模型分级笔记与成片拆解
 └── skills/
     └── cine-director/               # 可复用提示词生成 Skill（name: cine-director）
         ├── SKILL.md                 # 核心生成工作流与路由决策

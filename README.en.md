@@ -128,7 +128,7 @@ cine-director/
 │   ├── video-director/              # Continuous blocking / long-take / UGC prompts
 │   ├── video-storyboard/            # Multi-shot / shot-reverse-shot / variety / schema
 │   ├── video-replication/           # @source+@subject video replication & state machines
-│   └── workflow-notes/              # Browser automation & model tiering notes
+│   └── workflow-notes/              # Browser automation, model tiering & film breakdowns
 └── skills/cine-director/            # Installable Skill (name: cine-director)
     ├── SKILL.md                     # 5-step routing, fork questions & self-check
     ├── references/
