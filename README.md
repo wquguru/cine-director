@@ -7,6 +7,7 @@
 <p align="center">
   <a href="#快速开始"><img src="https://img.shields.io/badge/Quick_Start-一句话安装-E8552B?style=for-the-badge" alt="Quick Start" height="36"></a>
   <a href="prompts/README.md"><img src="https://img.shields.io/badge/Prompts-25_套实战归档-15171C?style=for-the-badge" alt="Prompts Archive" height="36"></a>
+  <a href="https://renoise.onelink.me/Gxyb?pid=xcom&amp;c=wguguru-livia-202612&amp;af_web_dp=https%3A%2F%2Frenoise.ai%2F%3Futm_medium%3Dxcom%26utm_source%3Dwguguru-livia-202612%26via%3Dwqu"><img src="https://img.shields.io/badge/Renoise-MCP-F0592A?style=for-the-badge" alt="Renoise MCP" height="36"></a>
   <a href="https://x.com/wquguru"><img src="https://img.shields.io/badge/Follow-@wquguru-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow @wquguru on X" height="36"></a>
 </p>
 
